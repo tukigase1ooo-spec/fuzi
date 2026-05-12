@@ -2,6 +2,8 @@ backend:
   name: git-gateway
   branch: main
 
+site_url: https://snazzy-blini-1201cc.netlify.app
+
 locale: ja
 
 media_folder: images/uploads

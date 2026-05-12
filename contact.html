@@ -104,11 +104,47 @@
       flex-shrink: 0;
     }
 
+    .contact-link-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .contact-link-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-link-label::before,
+    .contact-link-label::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light-pink));
+    }
+
+    .contact-link-label::after {
+      background: linear-gradient(to left, transparent, var(--light-pink));
+    }
+
+    .contact-link-divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light-pink), transparent);
+      margin: 4px 0;
+    }
+
     .contact-badges {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -116,10 +152,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 20px;
+      padding: 6px 16px;
       border: 1.5px solid var(--light-pink);
       border-radius: var(--radius-pill);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       color: var(--text-mid);
       transition: border-color var(--transition), color var(--transition),
@@ -134,17 +170,59 @@
       transform: translateY(-2px);
     }
 
-    .contact-badge-skeb {
-      background: var(--pale);
-      border-color: var(--pink);
-      color: var(--rose);
-      font-weight: 500;
+    .contact-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .contact-badge-skeb:hover {
+    .contact-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      font-family: var(--font-body);
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition),
+                  border-color var(--transition), transform var(--transition);
+    }
+
+    .contact-cta-skeb {
+      background: var(--pale);
+      border: 1.5px solid var(--pink);
+      color: var(--rose);
+    }
+
+    .contact-cta-skeb:hover {
       background: var(--rose);
       color: var(--white);
       border-color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    .contact-cta-mail {
+      background: var(--lavender-pale);
+      border: 1.5px solid var(--lavender);
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+
+    .contact-cta-mail:hover {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    .contact-cta-mail.copied {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--purple);
     }
 
     /* ===== REQUIREMENTS SECTION ===== */
@@ -790,29 +868,37 @@
         </span>
       </div>
 
-      <!-- Social badge links -->
-      <div class="contact-badges" data-reveal="up" data-reveal-delay="240">
-        <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer" class="contact-badge">
-          Twitter / X
-        </a>
-        <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer" class="contact-badge">
-          Pixiv
-        </a>
-        <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer" class="contact-badge">
-          Bluesky
-        </a>
-        <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer" class="contact-badge">
-          Wick
-        </a>
-        <a href="https://skeb.jp/@Niboshi4d" target="_blank" rel="noopener noreferrer" class="contact-badge contact-badge-skeb">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 8 L14 8 M9 3 L14 8 L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Skeb でリクエスト
-        </a>
-        <a href="mailto:fuzimiya5png@gmail.com" class="contact-badge">
-          ✉ fuzimiya5png@gmail.com
-        </a>
+      <!-- SNS links -->
+      <div class="contact-link-group" data-reveal="up" data-reveal-delay="240">
+        <p class="contact-link-label">SNS</p>
+        <div class="contact-badges" data-pop-stagger="220">
+          <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer" class="contact-badge" data-pop-item>Twitter / X</a>
+          <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer" class="contact-badge" data-pop-item>Pixiv</a>
+          <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer" class="contact-badge" data-pop-item>Bluesky</a>
+          <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer" class="contact-badge" data-pop-item>Wick</a>
+        </div>
+      </div>
+
+      <div class="contact-link-divider" aria-hidden="true"></div>
+
+      <!-- 依頼・連絡 -->
+      <div class="contact-link-group" data-reveal="up" data-reveal-delay="300">
+        <p class="contact-link-label">ご依頼・ご連絡</p>
+        <div class="contact-ctas" data-pop-stagger="200">
+          <a href="https://skeb.jp/@Niboshi4d" target="_blank" rel="noopener noreferrer" class="contact-cta contact-cta-skeb" data-pop-item>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8 L14 8 M9 3 L14 8 L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Skeb でリクエスト
+          </a>
+          <button type="button" id="copyMailBtn" class="contact-cta contact-cta-mail" data-pop-item aria-label="メールアドレスをコピー">
+            <svg id="copyMailIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4Z"/>
+              <polyline points="2,6 12,13 22,6"/>
+            </svg>
+            <span id="copyMailText">fuzimiya5png@gmail.com</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -910,9 +996,9 @@
       </div>
 
       <!-- Detail accordions -->
-      <div class="req-details" data-reveal="up" data-reveal-delay="120">
+      <div class="req-details">
 
-        <details class="req-detail-item req-detail-open">
+        <details class="req-detail-item req-detail-open" data-pop-item>
           <summary class="req-detail-summary">
             <span class="req-detail-num" style="background:#F49AB3;">①</span>
             使用用途について
@@ -928,7 +1014,7 @@
           </div>
         </details>
 
-        <details class="req-detail-item req-detail-open">
+        <details class="req-detail-item req-detail-open" data-pop-item>
           <summary class="req-detail-summary">
             <span class="req-detail-num" style="background:#C4AAED;">②</span>
             実績公開の有無について
@@ -940,7 +1026,7 @@
           </div>
         </details>
 
-        <details class="req-detail-item req-detail-open">
+        <details class="req-detail-item req-detail-open" data-pop-item>
           <summary class="req-detail-summary">
             <span class="req-detail-num" style="background:#F4B8A8;">③</span>
             提出データ形式について
@@ -956,7 +1042,7 @@
           </div>
         </details>
 
-        <details class="req-detail-item req-detail-open">
+        <details class="req-detail-item req-detail-open" data-pop-item>
           <summary class="req-detail-summary">
             <span class="req-detail-num" style="background:#A8D4ED;">④</span>
             参考画像について
@@ -968,7 +1054,7 @@
           </div>
         </details>
 
-        <details class="req-detail-item req-detail-open">
+        <details class="req-detail-item req-detail-open" data-pop-item>
           <summary class="req-detail-summary">
             <span class="req-detail-num" style="background:#B8D8A8;">⑤</span>
             修正・差分・オプションについて
@@ -1044,12 +1130,12 @@
           <!-- Checklist chips -->
           <div class="checklist-box">
             <p class="checklist-box-title">記載必須の内容</p>
-            <div class="checklist-items">
-              <span class="checklist-chip"><span>①</span> 使用用途</span>
-              <span class="checklist-chip"><span>②</span> 実績公開の可否</span>
-              <span class="checklist-chip"><span>③</span> データ形式</span>
-              <span class="checklist-chip"><span>④</span> 参考画像の有無</span>
-              <span class="checklist-chip"><span>⑤</span> 修正・オプションのご希望</span>
+            <div class="checklist-items" data-pop-stagger="220">
+              <span class="checklist-chip" data-pop-item><span>①</span> 使用用途</span>
+              <span class="checklist-chip" data-pop-item><span>②</span> 実績公開の可否</span>
+              <span class="checklist-chip" data-pop-item><span>③</span> データ形式</span>
+              <span class="checklist-chip" data-pop-item><span>④</span> 参考画像の有無</span>
+              <span class="checklist-chip" data-pop-item><span>⑤</span> 修正・オプションのご希望</span>
             </div>
           </div>
 
@@ -1209,6 +1295,23 @@
   <script src="reveal.js" defer></script>
   <script src="interactions.js" defer></script>
   <script>
+    // メールアドレスコピー
+    document.getElementById('copyMailBtn').addEventListener('click', function () {
+      navigator.clipboard.writeText('fuzimiya5png@gmail.com').then(function () {
+        var btn  = document.getElementById('copyMailBtn');
+        var text = document.getElementById('copyMailText');
+        var icon = document.getElementById('copyMailIcon');
+        text.textContent = 'コピーしました ✦';
+        icon.style.display = 'none';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          text.textContent = 'fuzimiya5png@gmail.com';
+          icon.style.display = '';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+
     const form          = document.getElementById('contactForm');
     const successMsg    = document.getElementById('successMsg');
     const fileInput     = document.getElementById('attachment');
@@ -1297,26 +1400,34 @@
     });
   </script>
 
-  <!-- カード1枚ずつポップイン -->
+  <!-- カード1枚ずつポップイン → 完了後にアコーディオンを一斉表示 -->
   <script>
     (function () {
-      var cards  = Array.from(document.querySelectorAll('.req-card'));
-      var delays = [0, 550, 1100, 1650, 2200]; // ms ずつずらして順番にポン
+      var cards       = Array.from(document.querySelectorAll('.req-card'));
+      var delays      = [0, 550, 1100, 1650, 2200];
+      var detailItems = Array.from(document.querySelectorAll('.req-details [data-pop-item]'));
 
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target); // 一度だけ発火
+          observer.unobserve(entry.target);
 
           cards.forEach(function (card, i) {
             setTimeout(function () {
               card.classList.add('card-popped');
             }, delays[i] || i * 200);
           });
+
+          // 最後のカードdelay(2200ms) + card-popアニメーション(720ms) + 余裕(200ms)
+          if (detailItems.length) {
+            var lastDelay = delays[cards.length - 1] || (cards.length - 1) * 200;
+            setTimeout(function () {
+              detailItems.forEach(function (item) { item.classList.add('pop-in'); });
+            }, lastDelay + 920);
+          }
         });
       }, { threshold: 0.15 });
 
-      // .req-cards コンテナが画面に入ったらスタート
       var container = document.querySelector('.req-cards');
       if (container) observer.observe(container);
     }());

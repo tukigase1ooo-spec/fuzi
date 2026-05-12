@@ -122,6 +122,26 @@
     el.textContent = new Date().getFullYear();
   });
 
+  // ── アバター画像 ──────────────────────────────────── (全デバイス)
+  var avImg = document.getElementById('sbAvatarImg');
+  var avSvg = document.getElementById('sbAvatarSvg');
+  var rawAvatar = (window.__SITE__ || {}).avatar;
+  if (avImg && avSvg && rawAvatar) {
+    var safeAvatar = (function (src) {
+      if (/^(javascript|data|vbscript):/i.test(src.trim())) return '';
+      try {
+        var u = new URL(src, window.location.origin);
+        if (u.origin !== window.location.origin) return '';
+        return u.pathname + u.search;
+      } catch (e) { return src; }
+    }(rawAvatar));
+    if (safeAvatar) {
+      avImg.src = safeAvatar;
+      avImg.style.display = '';
+      avSvg.style.display = 'none';
+    }
+  }
+
   // ── トップへ戻るボタン ───────────────────────────── (全デバイス)
   var backTop = document.createElement('button');
   backTop.className = 'back-to-top';

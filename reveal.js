@@ -20,7 +20,27 @@
     });
   }
 
-  window.initReveal = initReveal;
+  function initPopStagger() {
+    document.querySelectorAll('[data-pop-stagger]:not(.pop-stagger-done)').forEach(function (container) {
+      container.classList.add('pop-stagger-done');
+      var items = Array.from(container.querySelectorAll('[data-pop-item]'));
+      if (!items.length) return;
+      var gap = parseInt(container.dataset.popStagger || '80', 10);
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          obs.unobserve(entry.target);
+          items.forEach(function (item, i) {
+            setTimeout(function () { item.classList.add('pop-in'); }, i * gap);
+          });
+        });
+      }, { threshold: 0.12 });
+      obs.observe(container);
+    });
+  }
+
+  window.initReveal     = initReveal;
+  window.initPopStagger = initPopStagger;
 
   var intro = document.getElementById('piano-intro');
   if (intro) {
@@ -28,10 +48,12 @@
       if (!document.getElementById('piano-intro')) {
         mo.disconnect();
         initReveal();
+        initPopStagger();
       }
     });
     mo.observe(document.body, { childList: true });
   } else {
     initReveal();
+    initPopStagger();
   }
 }());

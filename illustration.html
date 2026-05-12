@@ -283,8 +283,9 @@
       </div>
       <a href="index.html" class="sb-logo">ふじしゅーのへや</a>
       <p class="sb-tagline">illustration · fanart · commission</p>
-      <div class="sb-avatar">
-        <svg width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
+      <div class="sb-avatar" id="sbAvatar">
+        <img id="sbAvatarImg" src="" alt="アバター" style="width:100%;height:100%;object-fit:cover;display:none;" />
+        <svg id="sbAvatarSvg" width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
           <circle cx="56" cy="56" r="56" fill="#FFE8F0"/>
           <ellipse cx="56" cy="45" rx="26" ry="28" fill="#C8526E"/>
           <ellipse cx="56" cy="30" rx="22" ry="14" fill="#C8526E"/>
@@ -382,15 +383,15 @@
     </div>
 
     <!-- FILTER BAR -->
-    <div class="filter-bar" data-reveal="up" data-reveal-delay="100">
-      <button class="filter-btn active" data-filter="all">すべて</button>
-      <button class="filter-btn" data-filter="original">オリジナル</button>
-      <button class="filter-btn" data-filter="fanart">ファンアート</button>
-      <button class="filter-btn" data-filter="commission">依頼品</button>
+    <div class="filter-bar" data-pop-stagger="220">
+      <button class="filter-btn active" data-filter="all" data-pop-item>すべて</button>
+      <button class="filter-btn" data-filter="original" data-pop-item>オリジナル</button>
+      <button class="filter-btn" data-filter="fanart" data-pop-item>ファンアート</button>
+      <button class="filter-btn" data-filter="commission" data-pop-item>依頼品</button>
     </div>
 
     <!-- WORKS GRID -->
-    <div class="works-masonry" id="illustGrid"></div>
+    <div class="works-masonry" id="illustGrid" data-pop-stagger="150"></div>
 
       <!-- ミニフッター -->
       <footer class="right-footer">
@@ -443,6 +444,7 @@
   </div>
 
   <script src="data/illustrations.js"></script>
+  <script src="data/site.js"></script>
   <script src="reveal.js" defer></script>
   <script src="interactions.js" defer></script>
   <script>
@@ -515,8 +517,17 @@
       illustDesc.style.display = w.desc ? '' : 'none';
 
       if (w.xUrl) {
-        illustXLink.href = w.xUrl;
-        illustXLink.style.display = '';
+        try {
+          var xUrl = new URL(w.xUrl);
+          if (xUrl.protocol === 'https:' || xUrl.protocol === 'http:') {
+            illustXLink.href = xUrl.href;
+            illustXLink.style.display = '';
+          } else {
+            illustXLink.style.display = 'none';
+          }
+        } catch (e) {
+          illustXLink.style.display = 'none';
+        }
       } else {
         illustXLink.style.display = 'none';
       }
@@ -647,10 +658,8 @@
         div.className = 'masonry-item';
         div.dataset.category = work.category || 'original';
         div.style.aspectRatio = work.aspectRatio || '3/4';
-        div.dataset.reveal = 'up';
+        div.dataset.popItem = '';
         div.style.cursor = 'pointer';
-        const delay = [0, 80, 160][i % 3];
-        if (delay) div.dataset.revealDelay = String(delay);
 
         if (work.image) {
           const img = document.createElement('img');
@@ -686,7 +695,8 @@
         grid.appendChild(div);
       });
 
-      if (window.initReveal) window.initReveal();
+      if (window.initReveal)     window.initReveal();
+      if (window.initPopStagger) window.initPopStagger();
       if (window.scanParallaxImgs) window.scanParallaxImgs();
     }
 

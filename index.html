@@ -609,8 +609,9 @@
       <p class="sb-tagline">illustration · fanart · commission</p>
 
       <!-- Avatar -->
-      <div class="sb-avatar">
-        <svg width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
+      <div class="sb-avatar" id="sbAvatar">
+        <img id="sbAvatarImg" src="" alt="アバター" style="width:100%;height:100%;object-fit:cover;display:none;" />
+        <svg id="sbAvatarSvg" width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
           <circle cx="56" cy="56" r="56" fill="#FFE8F0"/>
           <ellipse cx="56" cy="45" rx="26" ry="28" fill="#C8526E"/>
           <ellipse cx="56" cy="30" rx="22" ry="14" fill="#C8526E"/>
@@ -744,10 +745,10 @@
           <a href="contact.html" class="btn">おたよりはこちら</a>
         </div>
 
-        <div class="home-hero-cats">
-          <span class="home-hero-cat">オリジナル</span>
-          <span class="home-hero-cat">ファンアート</span>
-          <span class="home-hero-cat">お仕事のご依頼</span>
+        <div class="home-hero-cats" data-pop-stagger="220">
+          <span class="home-hero-cat" data-pop-item>オリジナル</span>
+          <span class="home-hero-cat" data-pop-item>ファンアート</span>
+          <span class="home-hero-cat" data-pop-item>お仕事のご依頼</span>
         </div>
 
         <div class="scroll-hint" aria-hidden="true">
@@ -779,7 +780,7 @@
           <h2 class="section-title">最近の作品</h2>
         </div>
 
-        <div class="polaroid-grid" id="featuredGrid">
+        <div class="polaroid-grid" id="featuredGrid" data-pop-stagger="180">
           <!-- JS で挿入 -->
         </div>
 
@@ -814,11 +815,11 @@
           ふんわりかわいいイラストを描いています。<br>
           洋菓子やフリルなど、かわいいもの全般が好き。
         </p>
-        <div class="profile-tags">
-          <span class="profile-tag">アニメ・ポップ</span>
-          <span class="profile-tag">オリジナル</span>
-          <span class="profile-tag">ファンアート</span>
-          <span class="profile-tag">✦ お仕事受付中</span>
+        <div class="profile-tags" data-pop-stagger="220">
+          <span class="profile-tag" data-pop-item>アニメ・ポップ</span>
+          <span class="profile-tag" data-pop-item>オリジナル</span>
+          <span class="profile-tag" data-pop-item>ファンアート</span>
+          <span class="profile-tag" data-pop-item>✦ お仕事受付中</span>
         </div>
         <a href="contact.html" class="btn" style="margin-top:8px;">おたよりはこちら</a>
       </section>
@@ -870,6 +871,7 @@
   <button class="back-top" aria-label="ページトップへ">↑</button>
 
   <script src="data/illustrations.js"></script>
+  <script src="data/site.js"></script>
   <script src="reveal.js" defer></script>
   <script src="interactions.js" defer></script>
   <script>
@@ -886,8 +888,7 @@
         var a = document.createElement('a');
         a.href        = 'illustration.html';
         a.className   = 'polaroid';
-        a.dataset.reveal      = 'up';
-        a.dataset.revealDelay = String(i * 100);
+        a.dataset.popItem = '';
         var imgWrap = document.createElement('div');
         imgWrap.className = 'polaroid-img';
         if (work.image) {
@@ -904,7 +905,8 @@
         a.appendChild(imgWrap); a.appendChild(cap);
         grid.appendChild(a);
       });
-      if (window.initReveal) window.initReveal();
+      if (window.initReveal)     window.initReveal();
+      if (window.initPopStagger) window.initPopStagger();
     }());
 
     // Sweets intro

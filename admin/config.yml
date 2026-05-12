@@ -10,6 +10,20 @@ media_folder: images/uploads
 public_folder: /images/uploads
 
 collections:
+  - name: site
+    label: "サイト設定"
+    files:
+      - name: site_settings
+        label: "全般設定"
+        file: "data/site.json"
+        format: json
+        fields:
+          - label: "アバター画像"
+            name: avatar
+            widget: image
+            required: false
+            hint: "サイドバーに表示するプロフィール画像（丸く切り抜かれます）"
+
   - name: illustrations
     label: "Illustration（イラスト）"
     files:
@@ -39,6 +53,7 @@ collections:
                 widget: string
                 required: false
                 hint: "X（Twitter）の投稿URLをそのまま貼り付けてください（例: https://x.com/...）"
+                pattern: ['^https://(x\.com|twitter\.com)/', 'https://x.com/... または https://twitter.com/... の形式で入力してください']
               - { label: "画像", name: image, widget: image, required: false, hint: "作品画像をアップロードしてください" }
               - label: "アスペクト比"
                 name: aspectRatio

@@ -759,8 +759,9 @@
       </div>
       <a href="index.html" class="sb-logo">ふじしゅーのへや</a>
       <p class="sb-tagline">illustration · fanart · commission</p>
-      <div class="sb-avatar">
-        <svg width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
+      <div class="sb-avatar" id="sbAvatar">
+        <img id="sbAvatarImg" src="" alt="アバター" style="width:100%;height:100%;object-fit:cover;display:none;" />
+        <svg id="sbAvatarSvg" width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
           <circle cx="56" cy="56" r="56" fill="#FFE8F0"/>
           <ellipse cx="56" cy="45" rx="26" ry="28" fill="#C8526E"/>
           <ellipse cx="56" cy="30" rx="22" ry="14" fill="#C8526E"/>
@@ -1296,6 +1297,7 @@
 
   </div><!-- /#site-wrap -->
 
+  <script src="data/site.js"></script>
   <script src="reveal.js" defer></script>
   <script src="interactions.js" defer></script>
   <script>

@@ -453,11 +453,6 @@
     let currentIndex = 0;
     let _lastCardEl = null;
 
-    function imgUrl(src, width, quality) {
-      if (!src) return '';
-      return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp&q=${quality || 82}`;
-    }
-
     const illustBackdrop = document.getElementById('illustBackdrop');
     const illustModal    = illustBackdrop.querySelector('.modal');
     const illustImage    = document.getElementById('illustImage');
@@ -483,7 +478,7 @@
       illustImage.innerHTML = '';
       if (w.image) {
         const img = document.createElement('img');
-        img.src = imgUrl(w.image, 1400, 88);
+        img.src = w.image;
         img.alt = w.title || '';
         illustImage.appendChild(img);
       } else {
@@ -663,7 +658,7 @@
 
         if (work.image) {
           const img = document.createElement('img');
-          img.src = imgUrl(work.image, 800, 80);
+          img.src = work.image;
           img.alt = work.title || '';
           img.loading = 'lazy';
           div.appendChild(img);

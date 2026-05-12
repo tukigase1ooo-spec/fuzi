@@ -33,7 +33,9 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       padding: 40px 60px 80px;
+      background: var(--lavender-pale);
     }
+    .filter-bar { background: var(--lavender-pale); }
     @media (max-width: 900px) {
       .works-masonry { grid-template-columns: repeat(2, 1fr); padding: 24px; }
     }
@@ -361,15 +363,15 @@
       </div>
     </div>
 
-    <!-- page-hero → filter ウェーブ -->
-    <div class="wave-sep" aria-hidden="true" style="background:var(--white);">
+    <!-- page-hero → filter ウェーブ (white → lavender-pale) -->
+    <div class="wave-sep" aria-hidden="true" style="background:var(--lavender-pale);">
       <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
-        <path d="M0,18 C240,36 480,0 720,18 C960,36 1200,0 1440,18 L1440,0 L0,0 Z" fill="var(--lavender-pale)"/>
+        <path d="M0,18 C240,0 480,36 720,18 C960,0 1200,36 1440,18 L1440,0 L0,0 Z" fill="var(--white)"/>
       </svg>
     </div>
 
     <!-- レースロウ (filter bar 上) -->
-    <div class="lace-row" style="background:var(--white);" aria-hidden="true">
+    <div class="lace-row" style="background:var(--lavender-pale);" aria-hidden="true">
       <div class="lace-row-inner">
         <span class="ribbon-label">Works</span>
         <span>✦</span>
@@ -688,10 +690,12 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(i, div); }
         });
         grid.appendChild(div);
+        // initPopStagger の非同期競合を回避し、直接 pop-in を付与
+        (function(el, delay) {
+          setTimeout(function() { el.classList.add('pop-in'); }, delay);
+        }(div, 32 + i * 80));
       });
 
-      if (window.initReveal)     window.initReveal();
-      if (window.initPopStagger) window.initPopStagger();
       if (window.scanParallaxImgs) window.scanParallaxImgs();
     }
 

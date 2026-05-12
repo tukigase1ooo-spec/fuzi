@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふじしゅーのへや</title>
+  <meta name="description" content="アニメ・ポップ系のかわいいイラストを描いています。オリジナル・ファンアートなど。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ふじしゅーのへや" />
+  <meta property="og:description" content="アニメ・ポップ系のかわいいイラストを描いています。" />
+  <meta property="og:site_name" content="ふじしゅーのへや" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ================================================
+       HOME PAGE – SPLIT LAYOUT
+       左固定サイドバー + 右スクロールエリア
+       ================================================ */
+
+    /* Desktop: hide global header */
+    @media (min-width: 769px) {
+      header           { display: none !important; }
+      .nav-overlay     { display: none !important; }
+      body             { display: flex; flex-direction: column; }
+      main.site-main   { padding-top: 0 !important; }
+    }
+
+    /* ===== SITE WRAP ===== */
+    #site-wrap {
+      display: flex;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    /* ===== LEFT SIDEBAR ===== */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background-color: var(--lavender-pale);
+      background-image: radial-gradient(circle, rgba(244,154,179,0.14) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      border-right: 2px dotted var(--light-pink);
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px 24px;
+      z-index: 50;
+      box-sizing: border-box;
+    }
+
+    /* Sidebar scrollbar */
+    .sidebar::-webkit-scrollbar         { width: 3px; }
+    .sidebar::-webkit-scrollbar-thumb   { background: var(--light-pink); border-radius: 2px; }
+
+    /* --- Bow at top --- */
+    .sb-bow {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    /* --- Logo --- */
+    .sb-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      line-height: 1.45;
+      text-align: center;
+      display: block;
+      margin-bottom: 4px;
+      transition: color var(--transition);
+    }
+    .sb-logo:hover { color: var(--rose); }
+
+    .sb-tagline {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    /* --- Avatar --- */
+    .sb-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2.5px solid var(--light-pink);
+      box-shadow: 0 4px 18px rgba(244,154,179,0.28);
+      overflow: hidden;
+      margin: 0 auto 20px;
+      background: var(--pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* --- Lace divider inside sidebar --- */
+    .sb-lace {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--light-pink);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 22px;
+    }
+    .sb-lace::before,
+    .sb-lace::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light-pink), transparent);
+    }
+
+    /* --- Nav --- */
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 22px;
+    }
+    .sb-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--text-mid);
+      font-family: var(--font-body);
+      transition: background var(--transition), color var(--transition), transform 0.2s ease;
+    }
+    .sb-nav a::before {
+      content: '✦';
+      font-size: 0.48rem;
+      color: var(--light-pink);
+      flex-shrink: 0;
+      transition: color var(--transition);
+    }
+    .sb-nav a:hover,
+    .sb-nav a.active {
+      background: rgba(200,82,110,0.08);
+      color: var(--rose);
+      transform: translateX(4px);
+    }
+    .sb-nav a.active::before,
+    .sb-nav a:hover::before { color: var(--rose); }
+
+    /* --- Skeb CTA --- */
+    .sb-skeb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      background: var(--pale);
+      border: 1.5px solid var(--pink);
+      border-radius: var(--radius-pill);
+      color: var(--rose);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      font-family: var(--font-body);
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      margin-bottom: 6px;
+    }
+    .sb-skeb:hover {
+      background: var(--rose);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* --- Spacer --- */
+    .sb-spacer { flex: 1; min-height: 16px; }
+
+    /* --- Social links --- */
+    .sb-social {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+    .sb-social-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+      padding: 5px 8px;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+      font-family: var(--font-body);
+    }
+    .sb-social-link:hover {
+      color: var(--rose);
+      background: rgba(200,82,110,0.06);
+    }
+    .sb-social-icon {
+      width: 13px; height: 13px;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    /* --- Copyright --- */
+    .sb-copy {
+      font-size: 0.6rem;
+      color: var(--text-light);
+      text-align: center;
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      opacity: 0.65;
+    }
+
+    /* ===== RIGHT SCROLLABLE MAIN ===== */
+    main.site-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ===== HERO (right side) ===== */
+    .home-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cream);
+      background-image: radial-gradient(circle, rgba(244,154,179,0.16) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      text-align: center;
+      padding: 80px 48px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating BG deco */
+    .home-hero-bg-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .home-hero-bg-deco span {
+      position: absolute;
+      opacity: 0.1;
+      color: var(--rose);
+      animation: hero-float 8s ease-in-out infinite;
+    }
+    .home-hero-bg-deco span:nth-child(1) { top:10%; left:6%;   font-size:2rem;   animation-delay:0s; }
+    .home-hero-bg-deco span:nth-child(2) { top:18%; right:8%;  font-size:2.4rem; animation-delay:1.4s; color:var(--purple); }
+    .home-hero-bg-deco span:nth-child(3) { top:65%; left:4%;   font-size:1.4rem; animation-delay:2.8s; }
+    .home-hero-bg-deco span:nth-child(4) { top:72%; right:6%;  font-size:2rem;   animation-delay:0.7s; color:var(--purple); }
+    .home-hero-bg-deco span:nth-child(5) { top:38%; left:2%;   font-size:1rem;   animation-delay:3.5s; }
+    .home-hero-bg-deco span:nth-child(6) { top:50%; right:3%;  font-size:1.6rem; animation-delay:2s; }
+    @keyframes hero-float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-18px) rotate(12deg); }
+    }
+
+    /* Hero sweets SVG deco */
+    .hero-sweets-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .home-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 20px;
+      background: var(--pale);
+      border: 1.5px solid var(--light-pink);
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      letter-spacing: 0.22em;
+      color: var(--rose);
+      margin-bottom: 24px;
+    }
+
+    .home-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      color: var(--text);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .home-hero-title em {
+      color: var(--rose);
+      font-style: normal;
+    }
+
+    .home-hero-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      letter-spacing: 0.25em;
+      margin-bottom: 40px;
+    }
+
+    .home-hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    /* Category pills */
+    .home-hero-cats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .home-hero-cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      padding: 0 14px;
+      border-right: 1px solid var(--light-pink);
+      line-height: 1;
+    }
+    .home-hero-cat:last-child { border-right: none; }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-light);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      animation: scroll-bob 2.4s ease-in-out infinite;
+    }
+    @keyframes scroll-bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ===== MARQUEE (full width of right side) ===== */
+
+    /* ===== WORKS – POLAROID ===== */
+    .home-works {
+      padding: 72px 48px 80px;
+      background: var(--lavender-pale);
+      position: relative;
+    }
+    .home-works::before {
+      content: '';
+      position: absolute;
+      top: -13px; left: 0; right: 0;
+      height: 26px;
+      background: radial-gradient(circle at 50% 0, var(--lavender-pale) 13px, transparent 14px);
+      background-size: 26px 26px;
+      background-repeat: repeat-x;
+    }
+
+    .home-works-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto 44px;
+    }
+    .polaroid {
+      background: white;
+      padding: 12px 12px 40px;
+      border-radius: 3px;
+      box-shadow: 0 6px 28px rgba(61,50,72,0.12), 0 1px 4px rgba(61,50,72,0.07);
+      transition: transform 0.35s cubic-bezier(0.34,1.36,0.64,1), box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(2) { transform: rotate(0.6deg) translateY(-10px); }
+    .polaroid:nth-child(3) { transform: rotate(1.6deg); }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-14px) scale(1.03) !important;
+      box-shadow: 0 20px 56px rgba(200,82,110,0.22), 0 4px 8px rgba(61,50,72,0.08);
+    }
+    .polaroid-img {
+      width: 100%; aspect-ratio: 1;
+      background: var(--pale);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .polaroid-img img { width:100%; height:100%; object-fit:cover; }
+    .polaroid-placeholder {
+      width:100%; height:100%;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--text-light); font-size:0.78rem; letter-spacing:0.12em;
+    }
+    .polaroid-caption {
+      text-align: center;
+      padding-top: 12px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      letter-spacing: 0.08em;
+    }
+    .works-coming-soon {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 56px 0;
+      color: var(--text-light);
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* ===== ABOUT MINI ===== */
+    .home-about {
+      padding: 64px 48px 72px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .home-about .profile-tags {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
+    .home-about .profile-tag {
+      padding: 5px 14px;
+      background: var(--lavender-pale);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      letter-spacing: 0.06em;
+    }
+    .home-about .profile-bio {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      max-width: 460px;
+    }
+
+    /* ===== MINIMAL RIGHT FOOTER ===== */
+    .right-footer {
+      background: var(--cream);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px dotted var(--light-pink);
+    }
+    .right-footer p {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+    }
+    .right-footer-links {
+      display: flex;
+      gap: 16px;
+    }
+    .right-footer-links a {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+      transition: color var(--transition);
+    }
+    .right-footer-links a:hover { color: var(--rose); }
+
+    /* ===== MOBILE OVERRIDE ===== */
+    @media (max-width: 768px) {
+      #site-wrap    { display: block; }
+      .sidebar      { display: none; }
+      .site-main    { padding-top: 78px !important; }
+      .home-hero    { padding: 60px 24px 56px; min-height: calc(100vh - 78px); }
+      .home-works   { padding: 56px 20px 64px; }
+      .polaroid-grid { grid-template-columns: repeat(2,1fr); gap:16px; }
+      .polaroid:nth-child(3) { display: none; }
+      .home-about   { padding: 48px 24px; }
+      .right-footer { padding: 20px 24px; flex-direction: column; text-align:center; }
+    }
+    @media (max-width: 500px) {
+      .polaroid-grid { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
+      .polaroid:nth-child(2), .polaroid:nth-child(3) { display: none; }
+    }
+
+    /* ===== RESPONSIVE SIDEBAR NARROW ===== */
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .sidebar { width: 240px; padding: 28px 18px 20px; }
+      .home-hero { padding: 60px 32px; }
+      .home-works { padding: 56px 32px 64px; }
+      .home-about { padding: 52px 32px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SWEETS INTRO ===== -->
+  <div id="piano-intro" aria-hidden="true">
+    <div class="si-scene">
+      <p class="si-over-label">Welcome</p>
+      <h2 class="si-name">ふじしゅーの<br><em>へや</em></h2>
+      <div class="si-stage">
+        <svg class="si-svg" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="188" rx="88" ry="8" fill="#F49AB3" opacity="0.2"/>
+          <rect x="55" y="128" width="170" height="60" rx="14" fill="#FFB8CE"/>
+          <rect x="55" y="146" width="170" height="14" fill="white" opacity="0.6"/>
+          <rect x="55" y="178" width="170" height="10" rx="14" fill="#FFB8CE"/>
+          <path d="M50 128 Q62 108 74 128 Q86 108 98 128 Q110 108 122 128 Q134 108 146 128 Q158 108 170 128 Q182 108 194 128 Q206 108 218 128 Q230 108 232 128 Z" fill="white"/>
+          <path d="M75 128 Q73 140 77 148 Q81 140 79 128" fill="white" opacity="0.7"/>
+          <path d="M118 128 Q115 143 120 152 Q125 143 122 128" fill="white" opacity="0.7"/>
+          <path d="M163 128 Q160 141 165 150 Q170 141 167 128" fill="white" opacity="0.7"/>
+          <rect x="132" y="90" width="16" height="40" rx="8" fill="#EEBBD0"/>
+          <rect x="132" y="102" width="16" height="4" fill="white" opacity="0.4"/>
+          <rect x="132" y="113" width="16" height="4" fill="white" opacity="0.4"/>
+          <ellipse cx="140" cy="84" rx="7" ry="11" fill="#FFD86B"/>
+          <ellipse cx="140" cy="87" rx="4" ry="7" fill="#FFA050"/>
+          <circle cx="88"  cy="163" r="5" fill="white" opacity="0.8"/>
+          <circle cx="115" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
+          <circle cx="143" cy="164" r="5" fill="white" opacity="0.8"/>
+          <circle cx="172" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
+          <circle cx="200" cy="163" r="5" fill="white" opacity="0.8"/>
+          <text x="32"  y="122" font-size="12" fill="#F49AB3" opacity="0.7">✦</text>
+          <text x="238" y="118" font-size="10" fill="#DDD0FF" opacity="0.8">✧</text>
+        </svg>
+        <div class="si-sparkles">
+          <span class="si-spark" style="--sd:0.4s;--sx:5%">✦</span>
+          <span class="si-spark" style="--sd:0.7s;--sx:88%">✧</span>
+          <span class="si-spark" style="--sd:1.0s;--sx:28%">⋆</span>
+          <span class="si-spark" style="--sd:1.3s;--sx:75%">✦</span>
+          <span class="si-spark" style="--sd:1.6s;--sx:50%">✩</span>
+        </div>
+      </div>
+      <p class="si-tagline">Illustration · Original · Fanart · Commission</p>
+      <p class="si-hint">クリックでスキップ</p>
+    </div>
+  </div>
+
+  <!-- MOBILE HEADER (non-desktop only) -->
+  <header>
+    <a href="index.html" class="logo">ふじしゅーのへや</a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="illustration.html">Illustration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <div class="nav-overlay" aria-hidden="true">
+    <button class="nav-overlay-close" aria-label="閉じる">✕</button>
+    <nav class="nav-overlay-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="illustration.html">Illustration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ===== SPLIT LAYOUT ===== -->
+  <div id="site-wrap">
+
+    <!-- ======= LEFT SIDEBAR ======= -->
+    <aside class="sidebar">
+
+      <!-- Bow deco -->
+      <div class="sb-bow" aria-hidden="true">
+        <svg width="64" height="34" viewBox="0 0 80 42" fill="none">
+          <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.9"/>
+          <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.9"/>
+          <path d="M15 14 Q21 11 27 13" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <path d="M65 14 Q59 11 53 13" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="40" cy="21" r="6" fill="#F49AB3"/>
+          <circle cx="40" cy="21" r="2.5" fill="white" opacity="0.65"/>
+          <path d="M37 27 Q32 35 27 42" stroke="#FFC4D8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M43 27 Q48 35 53 42" stroke="#FFC4D8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Logo & tagline -->
+      <a href="index.html" class="sb-logo">ふじしゅーのへや</a>
+      <p class="sb-tagline">illustration · fanart · commission</p>
+
+      <!-- Avatar -->
+      <div class="sb-avatar">
+        <svg width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
+          <circle cx="56" cy="56" r="56" fill="#FFE8F0"/>
+          <ellipse cx="56" cy="45" rx="26" ry="28" fill="#C8526E"/>
+          <ellipse cx="56" cy="30" rx="22" ry="14" fill="#C8526E"/>
+          <ellipse cx="32" cy="56" rx="10" ry="20" fill="#C8526E"/>
+          <ellipse cx="80" cy="56" rx="10" ry="20" fill="#C8526E"/>
+          <ellipse cx="56" cy="60" rx="20" ry="22" fill="#FFDCE8"/>
+          <ellipse cx="48" cy="57" rx="4" ry="5" fill="#3D3248"/>
+          <ellipse cx="64" cy="57" rx="4" ry="5" fill="#3D3248"/>
+          <circle cx="49.5" cy="55.5" r="1.5" fill="white"/>
+          <circle cx="65.5" cy="55.5" r="1.5" fill="white"/>
+          <ellipse cx="42" cy="64" rx="6" ry="3.5" fill="#F49AB3" opacity="0.5"/>
+          <ellipse cx="70" cy="64" rx="6" ry="3.5" fill="#F49AB3" opacity="0.5"/>
+          <path d="M50 68 Q56 73 62 68" stroke="#C8526E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="70" cy="38" r="5" fill="#FFD0E4"/>
+          <circle cx="70" cy="38" r="2" fill="#F49AB3"/>
+        </svg>
+      </div>
+
+      <!-- Lace divider -->
+      <div class="sb-lace" aria-hidden="true">✦ ✧ ✦</div>
+
+      <!-- Nav -->
+      <nav class="sb-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="illustration.html">Illustration</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <!-- Skeb CTA -->
+      <a href="https://skeb.jp/@Niboshi4d" target="_blank" rel="noopener noreferrer" class="sb-skeb">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 8 L14 8 M9 3 L14 8 L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Skeb でリクエスト
+      </a>
+
+      <!-- Spacer -->
+      <div class="sb-spacer"></div>
+
+      <!-- Lace divider bottom -->
+      <div class="sb-lace" style="margin-bottom:16px;" aria-hidden="true">✧ ✦ ✧</div>
+
+      <!-- Social links -->
+      <div class="sb-social">
+        <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.738-8.835L1.254 2.25H8.08l4.264 5.636L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </a>
+        <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.89a8.23 8.23 0 004.84 1.54V6.99a4.85 4.85 0 01-1.07-.3z"/></svg>
+          Pixiv
+        </a>
+        <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+          Bluesky
+        </a>
+        <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Wick
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <p class="sb-copy">
+        © <span class="copyright-year">2026</span> ふじしゅーのへや<br>
+        Made with ✦ and sweets.
+      </p>
+
+    </aside>
+
+    <!-- ======= RIGHT SCROLLABLE MAIN ======= -->
+    <main class="site-main">
+
+      <!-- HERO -->
+      <section class="home-hero">
+        <div class="home-hero-bg-deco" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✩</span>
+          <span>⋆</span><span>✿</span><span>✦</span>
+        </div>
+
+        <!-- Sweets row deco -->
+        <div class="hero-sweets-row" aria-hidden="true">
+          <!-- Mini cake -->
+          <svg width="56" height="60" viewBox="0 0 80 80" fill="none">
+            <ellipse cx="40" cy="74" rx="28" ry="5" fill="#F49AB3" opacity="0.15"/>
+            <rect x="14" y="46" width="52" height="28" rx="8" fill="#FFB8CE"/>
+            <rect x="14" y="54" width="52" height="8" fill="white" opacity="0.55"/>
+            <path d="M11 46 Q18 33 25 46 Q32 33 39 46 Q46 33 53 46 Q60 33 67 46 Q69 33 69 46 Z" fill="white"/>
+            <rect x="36" y="26" width="8" height="22" rx="4" fill="#EEBBD0"/>
+            <ellipse cx="40" cy="23" rx="5" ry="8" fill="#FFD86B"/>
+            <ellipse cx="40" cy="25" rx="3" ry="5" fill="#FFA050"/>
+            <text x="6"  y="38" font-size="8" fill="#F49AB3" opacity="0.6">✦</text>
+            <text x="66" y="42" font-size="7" fill="#DDD0FF" opacity="0.7">✧</text>
+          </svg>
+          <!-- Mini donut -->
+          <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="42" r="30" fill="#FFD0E4" opacity="0.9"/>
+            <circle cx="40" cy="42" r="16" fill="#FFF0F5"/>
+            <path d="M13 34 Q18 18 40 16 Q62 18 67 34" fill="white" opacity="0.75"/>
+            <rect x="20" y="22" width="8" height="4" rx="2" fill="#DDD0FF" transform="rotate(-20 20 22)"/>
+            <rect x="44" y="17" width="7" height="4" rx="2" fill="#F49AB3" transform="rotate(10 44 17)"/>
+            <rect x="58" y="26" width="6" height="3" rx="1.5" fill="#FFD86B" transform="rotate(25 58 26)"/>
+            <text x="5"  y="22" font-size="7" fill="#DDD0FF" opacity="0.6">⋆</text>
+            <text x="68" y="18" font-size="9" fill="#F49AB3" opacity="0.5">✦</text>
+          </svg>
+          <!-- Mini macaron stack -->
+          <svg width="44" height="60" viewBox="0 0 60 80" fill="none">
+            <ellipse cx="30" cy="64" rx="22" ry="8" fill="#FFB8CE" opacity="0.85"/>
+            <rect x="10" y="58" width="40" height="8" rx="0" fill="#FFD0E4" opacity="0.9"/>
+            <ellipse cx="30" cy="58" rx="20" ry="7" fill="#FFC4D8" opacity="0.9"/>
+            <ellipse cx="30" cy="40" rx="22" ry="8" fill="#DDD0FF" opacity="0.85"/>
+            <rect x="10" y="34" width="40" height="8" rx="0" fill="#EEE0FF" opacity="0.9"/>
+            <ellipse cx="30" cy="34" rx="20" ry="7" fill="#DDD0FF" opacity="0.9"/>
+            <ellipse cx="30" cy="18" rx="20" ry="7" fill="#FFB8CE" opacity="0.9"/>
+            <rect x="10" y="12" width="40" height="6" rx="0" fill="#FFD0E4" opacity="0.85"/>
+            <ellipse cx="30" cy="12" rx="18" ry="6" fill="#FFC4D8" opacity="0.9"/>
+            <text x="42" y="14" font-size="7" fill="#F49AB3" opacity="0.5">✦</text>
+          </svg>
+        </div>
+
+        <p class="home-hero-badge">✦ ようこそ</p>
+
+        <h1 class="home-hero-title">
+          ふじしゅーの<br><em>へや</em>
+        </h1>
+
+        <p class="home-hero-sub">illustration · original · fanart · commission</p>
+
+        <div class="home-hero-btns">
+          <a href="illustration.html" class="btn btn-fill">イラストを見る</a>
+          <a href="contact.html" class="btn">おたよりはこちら</a>
+        </div>
+
+        <div class="home-hero-cats">
+          <span class="home-hero-cat">オリジナル</span>
+          <span class="home-hero-cat">ファンアート</span>
+          <span class="home-hero-cat">お仕事のご依頼</span>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3 L8 13 M4 9 L8 13 L12 9" stroke="var(--light-pink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- hero→works wave -->
+      <div class="wave-sep" aria-hidden="true" style="background:var(--lavender-pale);">
+        <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+          <path d="M0,18 C240,0 480,36 720,18 C960,0 1200,36 1440,18 L1440,0 L0,0 Z" fill="var(--lavender)"/>
+        </svg>
+      </div>
+
+      <!-- WORKS (polaroid) -->
+      <section class="home-works">
+        <div class="home-works-head" data-reveal="up">
+          <div class="bow-wrap" aria-hidden="true">
+            <svg width="48" height="26" viewBox="0 0 80 42" fill="none">
+              <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.85"/>
+              <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.85"/>
+              <circle cx="40" cy="21" r="5" fill="#F49AB3"/>
+              <circle cx="40" cy="21" r="2" fill="white" opacity="0.6"/>
+            </svg>
+          </div>
+          <p class="section-label" style="justify-content:center;">Works</p>
+          <h2 class="section-title">最近の作品</h2>
+        </div>
+
+        <div class="polaroid-grid" id="featuredGrid">
+          <!-- JS で挿入 -->
+        </div>
+
+        <div class="ornament" data-reveal="fade">✦ ✧ ✦</div>
+        <div style="text-align:center;" data-reveal="up">
+          <a href="illustration.html" class="btn">すべての作品を見る ✦</a>
+        </div>
+      </section>
+
+      <!-- works→about wave -->
+      <div class="wave-sep" aria-hidden="true" style="background:var(--white);">
+        <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+          <path d="M0,18 C240,36 480,0 720,18 C960,36 1200,0 1440,18 L1440,0 L0,0 Z" fill="var(--lavender-pale)"/>
+        </svg>
+      </div>
+
+      <!-- ABOUT MINI -->
+      <section class="home-about" data-reveal="up">
+        <div class="bow-wrap" aria-hidden="true">
+          <svg width="52" height="28" viewBox="0 0 80 42" fill="none">
+            <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.85"/>
+            <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.85"/>
+            <circle cx="40" cy="21" r="5" fill="#F49AB3"/>
+            <circle cx="40" cy="21" r="2" fill="white" opacity="0.6"/>
+            <path d="M37 27 Q32 34 27 40" stroke="#FFC4D8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M43 27 Q48 34 53 40" stroke="#FFC4D8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="section-label" style="justify-content:center;">About</p>
+        <p class="profile-bio">
+          淡い色と丸みのある線で、<br>
+          ふんわりかわいいイラストを描いています。<br>
+          洋菓子やフリルなど、かわいいもの全般が好き。
+        </p>
+        <div class="profile-tags">
+          <span class="profile-tag">アニメ・ポップ</span>
+          <span class="profile-tag">オリジナル</span>
+          <span class="profile-tag">ファンアート</span>
+          <span class="profile-tag">✦ お仕事受付中</span>
+        </div>
+        <a href="contact.html" class="btn" style="margin-top:8px;">おたよりはこちら</a>
+      </section>
+
+      <!-- about→footer wave -->
+      <div class="wave-sep" aria-hidden="true" style="background:var(--cream);">
+        <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+          <path d="M0,18 C240,0 480,36 720,18 C960,0 1200,36 1440,18 L1440,0 L0,0 Z" fill="var(--white)"/>
+        </svg>
+      </div>
+
+      <!-- MINIMAL RIGHT FOOTER -->
+      <footer class="right-footer">
+        <p>© <span class="copyright-year">2026</span> ふじしゅーのへや</p>
+        <div class="right-footer-links">
+          <a href="illustration.html">Illustration</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+          <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer">Pixiv</a>
+          <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer">Wick</a>
+        </div>
+        <p>Made with ✦ and lots of sweets.</p>
+      </footer>
+
+    </main>
+
+    <!-- ======= RIGHT SIDEBAR ======= -->
+    <aside class="sidebar-right" aria-hidden="true">
+
+      <div class="sr-deco">✦</div>
+
+      <p class="sr-vword">pop</p>
+      <p class="sr-sep">✦</p>
+      <p class="sr-amp sr-vword">&amp;</p>
+      <p class="sr-sep">✧</p>
+      <p class="sr-vword">cute</p>
+
+      <div class="sr-spacer"></div>
+
+      <div class="sr-heart">♥</div>
+      <div class="sr-deco">✧</div>
+
+    </aside>
+
+  </div><!-- /#site-wrap -->
+
+  <!-- Back to top -->
+  <button class="back-top" aria-label="ページトップへ">↑</button>
+
+  <script src="data/illustrations.js"></script>
+  <script src="reveal.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script>
+    // Polaroid featured works
+    (function loadFeatured() {
+      var items = ((window.__ILLUSTRATIONS__ || {}).items || []).slice(0, 3);
+      var grid  = document.getElementById('featuredGrid');
+      if (!grid) return;
+      if (!items.length) {
+        grid.innerHTML = '<p class="works-coming-soon">Coming Soon ✦</p>';
+        return;
+      }
+      items.forEach(function (work, i) {
+        var a = document.createElement('a');
+        a.href        = 'illustration.html';
+        a.className   = 'polaroid';
+        a.dataset.reveal      = 'up';
+        a.dataset.revealDelay = String(i * 100);
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'polaroid-img';
+        if (work.image) {
+          var img = document.createElement('img');
+          img.src = work.image; img.alt = work.title || ''; img.loading = 'lazy';
+          imgWrap.appendChild(img);
+        } else {
+          var ph = document.createElement('div');
+          ph.className = 'polaroid-placeholder'; ph.textContent = work.title || '✦';
+          imgWrap.appendChild(ph);
+        }
+        var cap = document.createElement('p');
+        cap.className = 'polaroid-caption'; cap.textContent = work.title || '';
+        a.appendChild(imgWrap); a.appendChild(cap);
+        grid.appendChild(a);
+      });
+      if (window.initReveal) window.initReveal();
+    }());
+
+    // Sweets intro
+    (function () {
+      var intro = document.getElementById('piano-intro');
+      if (sessionStorage.getItem('sweetsShown')) {
+        if (intro) intro.remove();
+      } else {
+        function closeIntro() {
+          if (!intro || intro.classList.contains('pi-out')) return;
+          sessionStorage.setItem('sweetsShown', '1');
+          intro.classList.add('pi-out');
+          setTimeout(function () { if (intro.parentNode) intro.remove(); }, 1000);
+        }
+        intro.addEventListener('click', closeIntro);
+        setTimeout(closeIntro, 3200);
+      }
+    }());
+  </script>
+
+</body>
+</html>

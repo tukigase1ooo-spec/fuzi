@@ -1,0 +1,48 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: ja
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: illustrations
+    label: "Illustration（イラスト）"
+    files:
+      - name: illustrations_list
+        label: "イラストリスト"
+        file: "data/illustrations.json"
+        format: json
+        fields:
+          - label: "イラスト"
+            name: items
+            widget: list
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - { label: "タイトル", name: title, widget: string }
+              - label: "カテゴリ"
+                name: category
+                widget: select
+                options:
+                  - { label: "オリジナル",     value: "original" }
+                  - { label: "ファンアート",   value: "fanart" }
+                  - { label: "依頼品",         value: "commission" }
+                default: "original"
+              - { label: "制作年", name: year, widget: string }
+              - { label: "説明文", name: desc, widget: text, required: false }
+              - label: "X（Twitter）投稿URL"
+                name: xUrl
+                widget: string
+                required: false
+                hint: "X（Twitter）の投稿URLをそのまま貼り付けてください（例: https://x.com/...）"
+              - { label: "画像", name: image, widget: image, required: false, hint: "作品画像をアップロードしてください" }
+              - label: "アスペクト比"
+                name: aspectRatio
+                widget: select
+                options:
+                  - { label: "縦長（3:4）",   value: "3/4" }
+                  - { label: "横長（4:3）",   value: "4/3" }
+                  - { label: "正方形（1:1）", value: "1/1" }
+                default: "3/4"

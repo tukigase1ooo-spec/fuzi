@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illustration — ふじしゅーのへや</title>
+  <meta name="description" content="ふじしゅーのイラスト作品集。オリジナル・ファンアート・依頼品など。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Illustration — ふじしゅーのへや" />
+  <meta property="og:description" content="ふじしゅーのイラスト作品集。オリジナル・ファンアート・依頼品など。" />
+  <meta property="og:site_name" content="ふじしゅーのへや" />
+  <meta property="og:locale" content="ja_JP" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Desktop: サイドバーレイアウト */
+    @media (min-width: 769px) {
+      header           { display: none !important; }
+      .nav-overlay     { display: none !important; }
+      main.site-main   { padding-top: 0 !important; }
+    }
+    /* Mobile: サイドバー非表示 */
+    @media (max-width: 768px) {
+      #site-wrap       { display: block; }
+      .sidebar         { display: none; }
+      main.site-main   { padding-top: 78px !important; }
+    }
+
+    .works-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 40px 60px 80px;
+    }
+    @media (max-width: 900px) {
+      .works-masonry { grid-template-columns: repeat(2, 1fr); padding: 24px; }
+    }
+    @media (max-width: 600px) {
+      .works-masonry { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ILLUSTRATION MODAL ===== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 50, 72, 0.82);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { animation: backdrop-in 0.3s ease both; }
+    @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes backdrop-out { to { opacity: 0; } }
+
+    .modal-backdrop.open .modal-image {
+      animation: image-focus 0.8s cubic-bezier(0.16,1,0.3,1) 0.58s both;
+    }
+    @keyframes image-focus {
+      from { filter: blur(20px) brightness(0.6) saturate(0); }
+      to   { filter: none; }
+    }
+
+    .modal-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.1) 50%, transparent 75%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .modal-backdrop.open .modal-image::after {
+      animation: shimmer-sweep 0.7s ease-out 1.1s both;
+    }
+    @keyframes shimmer-sweep {
+      from { transform: translateX(-120%); }
+      to   { transform: translateX(220%); }
+    }
+
+    .modal-backdrop.open .modal-close   { animation: stagger-r 0.35s ease                       0.58s both; }
+    .modal-backdrop.open .modal-label   { animation: stagger-r 0.45s cubic-bezier(0.16,1,0.3,1) 0.66s both; }
+    .modal-backdrop.open .modal-title   { animation: title-wipe 0.55s cubic-bezier(0.16,1,0.3,1) 0.74s both; }
+    .modal-backdrop.open .modal-divider { animation: divider-in 0.40s ease                       0.84s both; }
+    .modal-backdrop.open .modal-meta    { animation: stagger-r 0.45s cubic-bezier(0.16,1,0.3,1) 0.90s both; }
+    .modal-backdrop.open #illustDesc    { animation: stagger-r 0.45s cubic-bezier(0.16,1,0.3,1) 0.96s both; }
+    .modal-backdrop.open .modal-x-link  { animation: stagger-r 0.45s cubic-bezier(0.16,1,0.3,1) 1.02s both; }
+    .modal-backdrop.open .modal-nav     { animation: stagger-r 0.35s ease                       1.08s both; }
+
+    @keyframes stagger-r {
+      from { opacity: 0; transform: translateX(22px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes title-wipe {
+      from { clip-path: inset(0 100% 0 0); opacity: 0.2; }
+      to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+    }
+    @keyframes divider-in {
+      from { width: 0; opacity: 0; }
+      to   { width: 36px; opacity: 1; }
+    }
+
+    .modal {
+      background: #1a1020;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      border-radius: 8px;
+    }
+    @media (max-width: 640px) { .modal { grid-template-columns: 1fr; } }
+
+    .modal-image {
+      background: #0f0818;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px 0 0 8px;
+    }
+    @media (max-width: 640px) {
+      .modal-image { border-radius: 8px 8px 0 0; }
+    }
+    .modal-image img { width: 100%; height: auto; display: block; }
+    .modal-image .work-placeholder { width: 100%; min-height: 240px; }
+
+    .modal-body {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-label {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #9B7DD8;
+    }
+
+    .modal-title {
+      font-family: 'Klee One', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #FFE0EC;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .modal-divider { width: 36px; height: 1px; background: #4a3050; }
+
+    .modal-meta { display: flex; flex-direction: column; gap: 10px; }
+    .modal-meta-row { display: flex; gap: 16px; align-items: baseline; }
+    .modal-meta-key {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: #6a5070;
+      min-width: 64px;
+    }
+    .modal-meta-val {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.95rem;
+      color: #C4A8C8;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #6a5070;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover { color: #FFB8CE; }
+
+    .modal-x-link {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 22px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      border: 1px solid #4a3050;
+      color: #C4A8C8;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      border-radius: 100px;
+    }
+    .modal-x-link:hover { border-color: #9B7DD8; color: #FFE0EC; background: rgba(155,125,216,0.1); }
+
+    .modal-desc {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #9a8098;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid #2a1a30;
+    }
+    .modal-nav button {
+      background: none;
+      border: none;
+      color: #6a5070;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+    .modal-nav button:hover:not(:disabled) { color: #FFB8CE; }
+    .modal-nav button:disabled { opacity: 0.2; cursor: default; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER (モバイル用) ===== -->
+  <header>
+    <a href="index.html" class="logo">ふじしゅーのへや</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="illustration.html" class="active">Illustration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <div class="nav-overlay" aria-hidden="true">
+    <button class="nav-overlay-close" aria-label="閉じる">✕</button>
+    <nav class="nav-overlay-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="illustration.html" class="active">Illustration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="nav-overlay-tagline">ILLUSTRATION · ORIGINAL · FANART</p>
+  </div>
+
+  <!-- ===== SPLIT LAYOUT ===== -->
+  <div id="site-wrap">
+
+    <!-- ======= LEFT SIDEBAR ======= -->
+    <aside class="sidebar">
+      <div class="sb-bow" aria-hidden="true">
+        <svg width="64" height="34" viewBox="0 0 80 42" fill="none">
+          <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.9"/>
+          <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.9"/>
+          <path d="M15 14 Q21 11 27 13" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <path d="M65 14 Q59 11 53 13" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="40" cy="21" r="6" fill="#F49AB3"/>
+          <circle cx="40" cy="21" r="2.5" fill="white" opacity="0.65"/>
+          <path d="M37 27 Q32 35 27 42" stroke="#FFC4D8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M43 27 Q48 35 53 42" stroke="#FFC4D8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <a href="index.html" class="sb-logo">ふじしゅーのへや</a>
+      <p class="sb-tagline">illustration · fanart · commission</p>
+      <div class="sb-avatar">
+        <svg width="80" height="80" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="アバター">
+          <circle cx="56" cy="56" r="56" fill="#FFE8F0"/>
+          <ellipse cx="56" cy="45" rx="26" ry="28" fill="#C8526E"/>
+          <ellipse cx="56" cy="30" rx="22" ry="14" fill="#C8526E"/>
+          <ellipse cx="32" cy="56" rx="10" ry="20" fill="#C8526E"/>
+          <ellipse cx="80" cy="56" rx="10" ry="20" fill="#C8526E"/>
+          <ellipse cx="56" cy="60" rx="20" ry="22" fill="#FFDCE8"/>
+          <ellipse cx="48" cy="57" rx="4" ry="5" fill="#3D3248"/>
+          <ellipse cx="64" cy="57" rx="4" ry="5" fill="#3D3248"/>
+          <circle cx="49.5" cy="55.5" r="1.5" fill="white"/>
+          <circle cx="65.5" cy="55.5" r="1.5" fill="white"/>
+          <ellipse cx="42" cy="64" rx="6" ry="3.5" fill="#F49AB3" opacity="0.5"/>
+          <ellipse cx="70" cy="64" rx="6" ry="3.5" fill="#F49AB3" opacity="0.5"/>
+          <path d="M50 68 Q56 73 62 68" stroke="#C8526E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="70" cy="38" r="5" fill="#FFD0E4"/>
+          <circle cx="70" cy="38" r="2" fill="#F49AB3"/>
+        </svg>
+      </div>
+      <div class="sb-lace" aria-hidden="true">✦ ✧ ✦</div>
+      <nav class="sb-nav">
+        <a href="index.html">Home</a>
+        <a href="illustration.html" class="active">Illustration</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="https://skeb.jp/@Niboshi4d" target="_blank" rel="noopener noreferrer" class="sb-skeb">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 8 L14 8 M9 3 L14 8 L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Skeb でリクエスト
+      </a>
+      <div class="sb-spacer"></div>
+      <div class="sb-lace" style="margin-bottom:16px;" aria-hidden="true">✧ ✦ ✧</div>
+      <div class="sb-social">
+        <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.738-8.835L1.254 2.25H8.08l4.264 5.636L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </a>
+        <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.89a8.23 8.23 0 004.84 1.54V6.99a4.85 4.85 0 01-1.07-.3z"/></svg>
+          Pixiv
+        </a>
+        <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+          Bluesky
+        </a>
+        <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer" class="sb-social-link">
+          <svg class="sb-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Wick
+        </a>
+      </div>
+      <p class="sb-copy">© <span class="copyright-year">2026</span> ふじしゅーのへや<br>Made with ✦ and sweets.</p>
+    </aside>
+
+    <!-- ======= RIGHT SCROLLABLE MAIN ======= -->
+    <main class="site-main">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero" data-reveal="up">
+      <!-- リボン装飾 -->
+      <div class="bow-wrap" style="position:absolute;top:24px;left:50%;transform:translateX(-50%);" aria-hidden="true">
+        <svg width="44" height="24" viewBox="0 0 80 42" fill="none">
+          <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.7"/>
+          <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.7"/>
+          <circle cx="40" cy="21" r="5" fill="#F49AB3" opacity="0.8"/>
+          <circle cx="40" cy="21" r="2" fill="white" opacity="0.6"/>
+        </svg>
+      </div>
+      <p class="section-label">Illustration</p>
+      <h1>Illustration</h1>
+      <p>オリジナル・ファンアート・依頼品など、イラスト作品をご覧ください。</p>
+      <!-- ページ右端のレース飾り -->
+      <div class="page-hero-lace" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>✩</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- page-hero → filter ウェーブ -->
+    <div class="wave-sep" aria-hidden="true" style="background:var(--white);">
+      <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+        <path d="M0,18 C240,36 480,0 720,18 C960,36 1200,0 1440,18 L1440,0 L0,0 Z" fill="var(--lavender-pale)"/>
+      </svg>
+    </div>
+
+    <!-- レースロウ (filter bar 上) -->
+    <div class="lace-row" style="background:var(--white);" aria-hidden="true">
+      <div class="lace-row-inner">
+        <span class="ribbon-label">Works</span>
+        <span>✦</span>
+        <svg width="36" height="20" viewBox="0 0 80 42" fill="none">
+          <path d="M40 21 Q38 8 24 9 Q11 10 9 21 Q11 32 24 33 Q38 34 40 21Z" fill="#FFC4D8" opacity="0.8"/>
+          <path d="M40 21 Q42 8 56 9 Q69 10 71 21 Q69 32 56 33 Q42 34 40 21Z" fill="#FFC4D8" opacity="0.8"/>
+          <circle cx="40" cy="21" r="5" fill="#F49AB3"/><circle cx="40" cy="21" r="2" fill="white" opacity="0.6"/>
+        </svg>
+        <span>✦</span>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" data-reveal="up" data-reveal-delay="100">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="original">オリジナル</button>
+      <button class="filter-btn" data-filter="fanart">ファンアート</button>
+      <button class="filter-btn" data-filter="commission">依頼品</button>
+    </div>
+
+    <!-- WORKS GRID -->
+    <div class="works-masonry" id="illustGrid"></div>
+
+      <!-- ミニフッター -->
+      <footer class="right-footer">
+        <p>© <span class="copyright-year">2026</span> ふじしゅーのへや</p>
+        <div class="right-footer-links">
+          <a href="index.html">Home</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://x.com/Niboshi4d" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+          <a href="https://www.pixiv.net/users/34880865" target="_blank" rel="noopener noreferrer">Pixiv</a>
+          <a href="https://bsky.app/profile/niboshi4d.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a href="https://wick-share.com/sns/share/5TVm5qzU" target="_blank" rel="noopener noreferrer">Wick</a>
+        </div>
+        <p>Made with ✦ and lots of sweets.</p>
+      </footer>
+
+    </main>
+
+    <!-- ======= RIGHT SIDEBAR ======= -->
+    <aside class="sidebar-right" aria-hidden="true">
+      <div class="sr-deco">✦</div>
+      <p class="sr-vword">pop</p>
+      <p class="sr-amp sr-vword">&amp;</p>
+      <p class="sr-vword">cute</p>
+      <div class="sr-spacer"></div>
+      <div class="sr-heart">♥</div>
+      <div class="sr-deco">✧</div>
+    </aside>
+
+  </div><!-- /#site-wrap -->
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-backdrop" id="illustBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="illustTitle">
+      <button class="modal-close" id="illustClose" aria-label="閉じる">&times;</button>
+      <div class="modal-image" id="illustImage"></div>
+      <div class="modal-body">
+        <p class="modal-label" id="illustCatLabel"></p>
+        <h2 class="modal-title" id="illustTitle"></h2>
+        <div class="modal-divider"></div>
+        <div class="modal-meta" id="illustMeta"></div>
+        <a class="modal-x-link" id="illustXLink" href="#" target="_blank" rel="noopener noreferrer">
+          ↗ X（Twitter）で見る
+        </a>
+        <div class="modal-nav">
+          <button id="illustPrev">← 前の作品</button>
+          <button id="illustNext">次の作品 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/illustrations.js"></script>
+  <script src="reveal.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script>
+    let allItems = [];
+    let filteredItems = [];
+    let currentIndex = 0;
+    let _lastCardEl = null;
+
+    function imgUrl(src, width, quality) {
+      if (!src) return '';
+      return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp&q=${quality || 82}`;
+    }
+
+    const illustBackdrop = document.getElementById('illustBackdrop');
+    const illustModal    = illustBackdrop.querySelector('.modal');
+    const illustImage    = document.getElementById('illustImage');
+    const illustCatLabel = document.getElementById('illustCatLabel');
+    const illustTitle    = document.getElementById('illustTitle');
+    const illustMeta     = document.getElementById('illustMeta');
+    const illustXLink    = document.getElementById('illustXLink');
+    const illustPrev     = document.getElementById('illustPrev');
+    const illustNext     = document.getElementById('illustNext');
+
+    const illustDesc = document.createElement('p');
+    illustDesc.id = 'illustDesc';
+    illustDesc.className = 'modal-desc';
+    illustMeta.parentElement.insertBefore(illustDesc, illustXLink);
+
+    function categoryLabel(cat) {
+      if (cat === 'fanart')     return 'ファンアート';
+      if (cat === 'commission') return '依頼品';
+      return 'オリジナル';
+    }
+
+    function _fillModalContent(w) {
+      illustImage.innerHTML = '';
+      if (w.image) {
+        const img = document.createElement('img');
+        img.src = imgUrl(w.image, 1400, 88);
+        img.alt = w.title || '';
+        illustImage.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'work-placeholder';
+        const t = document.createElement('span');
+        t.textContent = w.title || '';
+        ph.appendChild(t);
+        illustImage.appendChild(ph);
+      }
+
+      illustCatLabel.textContent = 'Illustration · ' + categoryLabel(w.category);
+      illustTitle.textContent = w.title || '';
+
+      illustMeta.innerHTML = '';
+      if (w.year) {
+        const row = document.createElement('div');
+        row.className = 'modal-meta-row';
+        const k = document.createElement('span');
+        k.className = 'modal-meta-key';
+        k.textContent = 'Year';
+        const v = document.createElement('span');
+        v.className = 'modal-meta-val';
+        v.textContent = w.year;
+        row.appendChild(k);
+        row.appendChild(v);
+        illustMeta.appendChild(row);
+      }
+
+      illustDesc.textContent = w.desc || '';
+      illustDesc.style.display = w.desc ? '' : 'none';
+
+      if (w.xUrl) {
+        illustXLink.href = w.xUrl;
+        illustXLink.style.display = '';
+      } else {
+        illustXLink.style.display = 'none';
+      }
+
+      illustPrev.disabled = currentIndex === 0;
+      illustNext.disabled = currentIndex === filteredItems.length - 1;
+    }
+
+    function _calcDelta(from, to) {
+      return {
+        dx: (from.left + from.width  / 2) - (to.left + to.width  / 2),
+        dy: (from.top  + from.height / 2) - (to.top  + to.height / 2),
+        sx: from.width  / to.width,
+        sy: from.height / to.height
+      };
+    }
+
+    function _flipOpen(cardEl) {
+      const cardRect = cardEl.getBoundingClientRect();
+      illustBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        const { dx, dy, sx, sy } = _calcDelta(cardRect, illustModal.getBoundingClientRect());
+        illustModal.style.willChange = 'transform';
+        illustModal.style.transition = 'none';
+        illustModal.style.transform = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+
+        requestAnimationFrame(() => {
+          illustModal.style.transition = 'transform 0.65s cubic-bezier(0.34,1.56,0.64,1)';
+          illustModal.style.transform = '';
+          illustModal.addEventListener('transitionend', () => {
+            illustModal.style.willChange = '';
+            illustModal.style.transition = '';
+          }, { once: true });
+        });
+      });
+    }
+
+    function openModal(index, cardEl) {
+      currentIndex = index;
+      const w = filteredItems[index];
+
+      if (illustBackdrop.classList.contains('open')) {
+        _lastCardEl = null;
+        illustModal.style.transition = 'opacity 0.12s ease';
+        illustModal.style.opacity = '0';
+        setTimeout(() => {
+          _fillModalContent(w);
+          illustModal.style.opacity = '1';
+          setTimeout(() => { illustModal.style.transition = ''; illustModal.style.opacity = ''; }, 150);
+        }, 120);
+      } else {
+        _lastCardEl = cardEl || null;
+        _fillModalContent(w);
+        if (cardEl) {
+          _flipOpen(cardEl);
+        } else {
+          illustBackdrop.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        requestAnimationFrame(() => document.getElementById('illustClose').focus());
+      }
+    }
+
+    function closeModal() {
+      const originCard = _lastCardEl;
+      if (_lastCardEl && document.contains(_lastCardEl)) {
+        const { dx, dy, sx, sy } = _calcDelta(
+          _lastCardEl.getBoundingClientRect(),
+          illustModal.getBoundingClientRect()
+        );
+        illustModal.style.willChange = 'transform, opacity';
+        illustModal.style.transition = 'transform 0.45s cubic-bezier(0.4,0,1,1), opacity 0.25s ease';
+        illustModal.style.transform = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+        illustModal.style.opacity = '0';
+        illustBackdrop.style.animation = 'backdrop-out 0.4s ease 0.05s both';
+
+        setTimeout(() => {
+          illustModal.style.willChange = '';
+          illustModal.style.transition = '';
+          illustModal.style.transform = '';
+          illustModal.style.opacity = '';
+          illustBackdrop.style.animation = '';
+          illustBackdrop.classList.remove('open');
+          document.body.style.overflow = '';
+          _lastCardEl = null;
+          originCard?.focus();
+        }, 470);
+      } else {
+        illustBackdrop.style.animation = 'backdrop-out 0.22s ease both';
+        setTimeout(() => {
+          illustBackdrop.style.animation = '';
+          illustBackdrop.classList.remove('open');
+          document.body.style.overflow = '';
+        }, 220);
+      }
+    }
+
+    document.getElementById('illustClose').addEventListener('click', closeModal);
+    illustBackdrop.addEventListener('click', e => { if (e.target === illustBackdrop) closeModal(); });
+    illustPrev.addEventListener('click', () => { if (currentIndex > 0) openModal(currentIndex - 1); });
+    illustNext.addEventListener('click', () => {
+      if (currentIndex < filteredItems.length - 1) openModal(currentIndex + 1);
+    });
+    document.addEventListener('keydown', e => {
+      if (!illustBackdrop.classList.contains('open')) return;
+      if (e.key === 'Escape')       closeModal();
+      if (e.key === 'ArrowLeft'  && currentIndex > 0)                        openModal(currentIndex - 1);
+      if (e.key === 'ArrowRight' && currentIndex < filteredItems.length - 1) openModal(currentIndex + 1);
+    });
+
+    function renderItems(filter) {
+      const grid = document.getElementById('illustGrid');
+      grid.innerHTML = '';
+
+      filteredItems = filter === 'all'
+        ? allItems
+        : allItems.filter(item => item.category === filter);
+
+      if (!filteredItems.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-light);font-size:0.9rem;letter-spacing:0.15em;">Coming Soon ✦</p>';
+        return;
+      }
+
+      filteredItems.forEach((work, i) => {
+        const div = document.createElement('div');
+        div.className = 'masonry-item';
+        div.dataset.category = work.category || 'original';
+        div.style.aspectRatio = work.aspectRatio || '3/4';
+        div.dataset.reveal = 'up';
+        div.style.cursor = 'pointer';
+        const delay = [0, 80, 160][i % 3];
+        if (delay) div.dataset.revealDelay = String(delay);
+
+        if (work.image) {
+          const img = document.createElement('img');
+          img.src = imgUrl(work.image, 800, 80);
+          img.alt = work.title || '';
+          img.loading = 'lazy';
+          div.appendChild(img);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'work-placeholder';
+          const t = document.createElement('span');
+          t.textContent = work.title || '';
+          ph.appendChild(t);
+          div.appendChild(ph);
+        }
+
+        const overlay = document.createElement('div');
+        overlay.className = 'masonry-overlay';
+        const h3 = document.createElement('h3');
+        h3.textContent = work.title || '';
+        const span = document.createElement('span');
+        span.textContent = ['Illustration', categoryLabel(work.category), work.year]
+          .filter(Boolean).join(' · ');
+        overlay.appendChild(h3);
+        overlay.appendChild(span);
+        div.appendChild(overlay);
+
+        div.tabIndex = 0;
+        div.addEventListener('click', () => openModal(i, div));
+        div.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(i, div); }
+        });
+        grid.appendChild(div);
+      });
+
+      if (window.initReveal) window.initReveal();
+      if (window.scanParallaxImgs) window.scanParallaxImgs();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItems(btn.dataset.filter);
+      });
+    });
+
+    async function loadIllustrations() {
+      try {
+        const res = await fetch('/data/illustrations.json');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        allItems = data.items || [];
+      } catch {
+        allItems = (window.__ILLUSTRATIONS__ || {}).items || [];
+      }
+      renderItems('all');
+    }
+
+    loadIllustrations();
+  </script>
+
+</body>
+</html>

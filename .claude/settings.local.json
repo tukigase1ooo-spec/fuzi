@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\AndoTak\\\\OneDrive - Prospex\\\\デスクトップ\\\\AndoTak\\\\my\\\\fuzi\\\\data\")",
+      "Bash(Out-Null)",
+      "WebFetch(domain:cockdoodoodoo.studio.site)",
+      "mcp__gemini-cli__googleSearch",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\AndoTak\\\\OneDrive - Prospex\\\\デスクトップ\\\\AndoTak\\\\my\\\\illustrator-website\" -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)"
+    ]
+  }
+}

@@ -16,8 +16,24 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
 
     document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(function (el) {
-      io.observe(el);
+      var rect = el.getBoundingClientRect();
+      // すでにビューポートより上 or すでにビューポート内にある場合は即座に表示
+      if (rect.bottom < 0 || rect.top < window.innerHeight * 0.95) {
+        el.classList.add('revealed');
+      } else {
+        io.observe(el);
+      }
     });
+
+    // フォールバック：2秒後に未表示の要素を強制表示
+    setTimeout(function () {
+      document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom >= 0 && rect.top <= window.innerHeight) {
+          el.classList.add('revealed');
+        }
+      });
+    }, 2000);
   }
 
   function initPopStagger() {

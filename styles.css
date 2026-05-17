@@ -1,14 +1,25 @@
 /* ===== LOCAL FONTS (購入済みフォント) ===== */
-/* fonts/ フォルダにフォントファイルを入れる場合は url() に変更してください */
 @font-face {
-  font-family: 'KanataFont';
-  src: local('かなたフォントN'), local('KanataFont-N'), local('Kanata');
+  font-family: 'CookieAndCream';
+  src: url('fonts/CookieAndCream.otf') format('opentype');
   font-display: swap;
+  /* 英語フォントなのでunicode-rangeは設定しない */
 }
 @font-face {
-  font-family: 'HinataFont';
-  src: local('ひなたフォントN'), local('HinataFont-N'), local('Hinata');
+  font-family: 'YurumeMoji';
+  src: url('fonts/YurumeMoji.otf') format('opentype');
   font-display: swap;
+  /* ひらがな・カタカナのみ（漢字は対応していないため除外） */
+  unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF,
+                 U+FF00-FFEF, U+1B000-1B0FF;
+}
+@font-face {
+  font-family: 'PiyokoClub';
+  src: url('fonts/PiyokoClub.otf') format('opentype');
+  font-display: swap;
+  /* ひらがな・カタカナのみ（漢字は対応していないため除外） */
+  unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF,
+                 U+FF00-FFEF, U+1B000-1B0FF;
 }
 
 /* ===== RESET & BASE ===== */
@@ -34,8 +45,10 @@
   --text-light:    #C4B0CC;
   --accent:        #C8526E;
 
-  --font-display: 'KanataFont', 'Klee One', 'Zen Maru Gothic', sans-serif;
-  --font-body:    'HinataFont', 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
+  /* 英語→CookieAndCream/Segoe UI、日本語→YurumeMoji/Zen Maru Gothic */
+  --font-display: 'YurumeMoji', 'CookieAndCream', 'Zen Maru Gothic', 'Segoe UI', sans-serif;
+  /* 英語→Segoe UI/Arial、日本語→PiyokoClub/Zen Maru Gothic */
+  --font-body:    'PiyokoClub', 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
 
   --radius:      12px;
   --radius-pill: 100px;

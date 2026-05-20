@@ -359,6 +359,42 @@
       50%      { transform: translateX(-50%) translateY(7px); }
     }
 
+    /* ===== FLOATING ILLUSTRATIONS ===== */
+    .hero-illust-float {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hero-illust-float-item {
+      position: absolute;
+      border-radius: 14px;
+      object-fit: cover;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: illust-rise var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+      box-shadow: 0 6px 24px rgba(200,82,110,0.12);
+    }
+    @keyframes illust-rise {
+      0%   { transform: translateY(0)              translateX(0)               rotate(var(--rot,  -3deg)); opacity: 0; }
+      10%  { opacity: var(--op, 0.18); }
+      80%  { opacity: var(--op, 0.18); }
+      100% { transform: translateY(calc(-100vh - 160px)) translateX(var(--dx, 20px)) rotate(var(--rot2,  3deg)); opacity: 0; }
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    @media (max-width: 480px) {
+      .hero-illust-float { display: none; }
+    }
+
     /* ===== MARQUEE (full width of right side) ===== */
 
     /* ===== WORKS – POLAROID ===== */
@@ -691,7 +727,9 @@
           <span>✦</span><span>✧</span><span>✩</span>
           <span>⋆</span><span>✿</span><span>✦</span>
         </div>
+        <div class="hero-illust-float" id="heroIllustFloat" aria-hidden="true"></div>
 
+        <div class="hero-body">
         <!-- Sweets row deco -->
         <div class="hero-sweets-row" aria-hidden="true">
           <!-- Mini cake -->
@@ -750,6 +788,7 @@
           <span class="home-hero-cat" data-pop-item>ファンアート</span>
           <span class="home-hero-cat" data-pop-item>お仕事のご依頼</span>
         </div>
+        </div><!-- /.hero-body -->
 
         <div class="scroll-hint" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
@@ -907,6 +946,50 @@
       });
       if (window.initReveal)     window.initReveal();
       if (window.initPopStagger) window.initPopStagger();
+    }());
+
+    // Floating illustration background
+    (function () {
+      var items = ((window.__ILLUSTRATIONS__ || {}).items || []).filter(function (i) { return i.image; });
+      if (!items.length) return;
+      var container = document.getElementById('heroIllustFloat');
+      if (!container) return;
+
+      var COUNT = 10;
+      var pool  = [];
+      while (pool.length < COUNT) pool = pool.concat(items);
+      pool = pool.slice(0, COUNT);
+
+      pool.forEach(function (work, i) {
+        var el = document.createElement('img');
+        el.src     = work.image;
+        el.alt     = '';
+        el.loading = 'lazy';
+        el.decoding = 'async';
+        el.className = 'hero-illust-float-item';
+
+        var w     = 70 + Math.floor(Math.random() * 50);          // 70–120px
+        var baseL = (i + 0.5) / COUNT * 82 + 4;                   // 4–86%
+        var left  = Math.max(2, Math.min(91, baseL + (Math.random() - 0.5) * 10));
+        var dur   = 10 + Math.random() * 7;                        // 10–17s
+        var delay = -(Math.random() * dur);                        // 開始位置をランダムに分散
+        var dx    = Math.round((Math.random() - 0.5) * 50);       // ±25px 横ゆれ
+        var rot   = (Math.random() - 0.5) * 20;                   // ±10deg
+        var rot2  = rot + (Math.random() - 0.5) * 10;
+        var op    = 0.13 + Math.random() * 0.09;                   // 0.13–0.22
+
+        el.style.width  = w + 'px';
+        el.style.left   = left.toFixed(1) + '%';
+        el.style.bottom = '-150px';
+        el.style.setProperty('--dur',   dur.toFixed(1) + 's');
+        el.style.setProperty('--delay', delay.toFixed(1) + 's');
+        el.style.setProperty('--dx',    dx + 'px');
+        el.style.setProperty('--rot',   rot.toFixed(1) + 'deg');
+        el.style.setProperty('--rot2',  rot2.toFixed(1) + 'deg');
+        el.style.setProperty('--op',    op.toFixed(2));
+
+        container.appendChild(el);
+      });
     }());
 
     // Sweets intro

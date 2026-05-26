@@ -539,3 +539,29 @@
   requestAnimationFrame(tick);
 
 }());
+
+// ── 漢字を含む要素に漢字対応フォントを適用 ────────────────────────
+(function () {
+  var kanjiRe  = /[一-鿿㐀-䶿豈-﫿]/;
+  var selector = 'h1,h2,h3,h4,h5,h6,p,span,a,button,li,label,dt,dd';
+
+  function applyKanjiFonts(root) {
+    (root || document).querySelectorAll(selector).forEach(function (el) {
+      if (!el.classList.contains('has-kanji') && kanjiRe.test(el.textContent)) {
+        el.classList.add('has-kanji');
+      }
+    });
+  }
+
+  applyKanjiFonts();
+  window.applyKanjiFonts = applyKanjiFonts;
+
+  // 動的に追加されたコンテンツにも自動適用
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (m) {
+      m.addedNodes.forEach(function (node) {
+        if (node.nodeType === 1) applyKanjiFonts(node);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+}());

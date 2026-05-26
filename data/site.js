@@ -1,3 +1,3 @@
 window.__SITE__ = {
-  "avatar": ""
+  "avatar": "/images/uploads/イラスト3.png"
 };

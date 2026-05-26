@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <style>
@@ -138,10 +138,10 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 1.05rem;
       letter-spacing: 0.1em;
       color: var(--text-mid);
-      font-family: var(--font-body);
+      font-family: 'RabbitandFullMoon', var(--font-display);
       transition: background var(--transition), color var(--transition), transform 0.2s ease;
     }
     .sb-nav a::before {
@@ -288,6 +288,7 @@
       background: var(--pale);
       border: 1.5px solid var(--light-pink);
       border-radius: var(--radius-pill);
+      font-family: 'RabbitandFullMoon', var(--font-display);
       font-size: 0.73rem;
       letter-spacing: 0.22em;
       color: var(--rose);
@@ -561,26 +562,34 @@
       <h2 class="si-name">ふじしゅーの<br><em>へや</em></h2>
       <div class="si-stage">
         <svg class="si-svg" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="140" cy="188" rx="88" ry="8" fill="#F49AB3" opacity="0.2"/>
+          <!-- 影：浮遊と連動して縮む -->
+          <ellipse class="si-shadow" cx="140" cy="188" rx="88" ry="8" fill="#F49AB3" opacity="0.2"/>
+          <!-- ケーキ本体 -->
           <rect x="55" y="128" width="170" height="60" rx="14" fill="#FFB8CE"/>
           <rect x="55" y="146" width="170" height="14" fill="white" opacity="0.6"/>
           <rect x="55" y="178" width="170" height="10" rx="14" fill="#FFB8CE"/>
+          <!-- 上のクリーム波 -->
           <path d="M50 128 Q62 108 74 128 Q86 108 98 128 Q110 108 122 128 Q134 108 146 128 Q158 108 170 128 Q182 108 194 128 Q206 108 218 128 Q230 108 232 128 Z" fill="white"/>
-          <path d="M75 128 Q73 140 77 148 Q81 140 79 128" fill="white" opacity="0.7"/>
-          <path d="M118 128 Q115 143 120 152 Q125 143 122 128" fill="white" opacity="0.7"/>
-          <path d="M163 128 Q160 141 165 150 Q170 141 167 128" fill="white" opacity="0.7"/>
+          <!-- クリームのたれ（それぞれ違うタイミングで揺れる） -->
+          <path class="si-drip" style="animation-delay:0s"    d="M75 128 Q73 140 77 148 Q81 140 79 128" fill="white" opacity="0.7"/>
+          <path class="si-drip" style="animation-delay:0.7s"  d="M118 128 Q115 143 120 152 Q125 143 122 128" fill="white" opacity="0.7"/>
+          <path class="si-drip" style="animation-delay:1.4s"  d="M163 128 Q160 141 165 150 Q170 141 167 128" fill="white" opacity="0.7"/>
+          <!-- ろうそく -->
           <rect x="132" y="90" width="16" height="40" rx="8" fill="#EEBBD0"/>
           <rect x="132" y="102" width="16" height="4" fill="white" opacity="0.4"/>
           <rect x="132" y="113" width="16" height="4" fill="white" opacity="0.4"/>
-          <ellipse cx="140" cy="84" rx="7" ry="11" fill="#FFD86B"/>
-          <ellipse cx="140" cy="87" rx="4" ry="7" fill="#FFA050"/>
-          <circle cx="88"  cy="163" r="5" fill="white" opacity="0.8"/>
-          <circle cx="115" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
-          <circle cx="143" cy="164" r="5" fill="white" opacity="0.8"/>
-          <circle cx="172" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
-          <circle cx="200" cy="163" r="5" fill="white" opacity="0.8"/>
-          <text x="32"  y="122" font-size="12" fill="#F49AB3" opacity="0.7">✦</text>
-          <text x="238" y="118" font-size="10" fill="#DDD0FF" opacity="0.8">✧</text>
+          <!-- 炎（チラチラ） -->
+          <ellipse class="si-flame" cx="140" cy="84" rx="7" ry="11" fill="#FFD86B"/>
+          <ellipse class="si-flame" cx="140" cy="87" rx="4" ry="7" fill="#FFA050"/>
+          <!-- デコドット（波打って点滅） -->
+          <circle class="si-dot" style="animation-delay:0s"    cx="88"  cy="163" r="5" fill="white" opacity="0.8"/>
+          <circle class="si-dot" style="animation-delay:0.36s" cx="115" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
+          <circle class="si-dot" style="animation-delay:0.72s" cx="143" cy="164" r="5" fill="white" opacity="0.8"/>
+          <circle class="si-dot" style="animation-delay:1.08s" cx="172" cy="160" r="4" fill="#FFE0EC" opacity="0.9"/>
+          <circle class="si-dot" style="animation-delay:1.44s" cx="200" cy="163" r="5" fill="white" opacity="0.8"/>
+          <!-- 星（きらきら回転） -->
+          <text class="si-star" style="animation-delay:0s"    x="32"  y="122" font-size="12" fill="#F49AB3" opacity="0.7">✦</text>
+          <text class="si-star" style="animation-delay:1.1s"  x="238" y="118" font-size="10" fill="#DDD0FF" opacity="0.8">✧</text>
         </svg>
         <div class="si-sparkles">
           <span class="si-spark" style="--sd:0.4s;--sx:5%">✦</span>
@@ -592,6 +601,12 @@
       </div>
       <p class="si-tagline">Illustration · Original · Fanart · Commission</p>
       <p class="si-hint">クリックでスキップ</p>
+      <div class="si-loader">
+        <div class="si-loader-track">
+          <div class="si-loader-bar" id="siLoaderBar"></div>
+        </div>
+        <p class="si-loader-label">Loading...</p>
+      </div>
     </div>
   </div>
 
@@ -770,7 +785,7 @@
           </svg>
         </div>
 
-        <p class="home-hero-badge">✦ ようこそ</p>
+        <p class="section-label" style="justify-content:center;">HOME</p>
 
         <h1 class="home-hero-title">
           ふじしゅーの<br><em>へや</em>
@@ -783,11 +798,6 @@
           <a href="contact.html" class="btn">おたよりはこちら</a>
         </div>
 
-        <div class="home-hero-cats" data-pop-stagger="220">
-          <span class="home-hero-cat" data-pop-item>オリジナル</span>
-          <span class="home-hero-cat" data-pop-item>ファンアート</span>
-          <span class="home-hero-cat" data-pop-item>お仕事のご依頼</span>
-        </div>
         </div><!-- /.hero-body -->
 
         <div class="scroll-hint" aria-hidden="true">
@@ -916,16 +926,19 @@
   <script>
     // Polaroid featured works
     (function loadFeatured() {
-      var items = ((window.__ILLUSTRATIONS__ || {}).items || []).slice(0, 3);
+      var allItems = ((window.__ILLUSTRATIONS__ || {}).items || []);
+      var featured = allItems.filter(function (w) { return w.showOnHome; }).slice(0, 3);
+      if (!featured.length) featured = allItems.slice(0, 3); // 未選択時は先頭3件
       var grid  = document.getElementById('featuredGrid');
       if (!grid) return;
-      if (!items.length) {
+      if (!featured.length) {
         grid.innerHTML = '<p class="works-coming-soon">Coming Soon ✦</p>';
         return;
       }
-      items.forEach(function (work, i) {
+      featured.forEach(function (work) {
+        var actualIndex = allItems.indexOf(work);
         var a = document.createElement('a');
-        a.href        = 'illustration.html';
+        a.href        = 'illustration.html#work-' + actualIndex;
         a.className   = 'polaroid';
         a.dataset.popItem = '';
         var imgWrap = document.createElement('div');
@@ -944,6 +957,7 @@
         a.appendChild(imgWrap); a.appendChild(cap);
         grid.appendChild(a);
       });
+
       if (window.initReveal)     window.initReveal();
       if (window.initPopStagger) window.initPopStagger();
     }());
@@ -998,14 +1012,28 @@
       if (sessionStorage.getItem('sweetsShown')) {
         if (intro) intro.remove();
       } else {
+        var closed = false;
         function closeIntro() {
-          if (!intro || intro.classList.contains('pi-out')) return;
+          if (!intro || closed) return;
+          closed = true;
           sessionStorage.setItem('sweetsShown', '1');
           intro.classList.add('pi-out');
           setTimeout(function () { if (intro.parentNode) intro.remove(); }, 1000);
         }
+
+        // クリックでスキップ
         intro.addEventListener('click', closeIntro);
-        setTimeout(closeIntro, 3200);
+
+        // ローディングバー完了で閉じる
+        var bar = document.getElementById('siLoaderBar');
+        if (bar) {
+          bar.addEventListener('animationend', function () {
+            setTimeout(closeIntro, 320);
+          });
+        }
+
+        // 万が一のフォールバック（バーのdelay+duration+余裕）
+        setTimeout(closeIntro, 5000);
       }
     }());
   </script>

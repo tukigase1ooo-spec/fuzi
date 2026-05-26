@@ -12,7 +12,7 @@
   <meta property="og:locale" content="ja_JP" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* Desktop: サイドバーレイアウト */
@@ -29,18 +29,17 @@
     }
 
     .works-masonry {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      columns: 3;
+      column-gap: 16px;
       padding: 40px 60px 80px;
       background: var(--lavender-pale);
     }
     .filter-bar { background: var(--lavender-pale); }
     @media (max-width: 900px) {
-      .works-masonry { grid-template-columns: repeat(2, 1fr); padding: 24px; }
+      .works-masonry { columns: 2; padding: 24px; }
     }
     @media (max-width: 600px) {
-      .works-masonry { grid-template-columns: 1fr; }
+      .works-masonry { columns: 1; }
     }
 
     /* ===== ILLUSTRATION MODAL ===== */
@@ -267,6 +266,12 @@
     }
     .modal-nav button:hover:not(:disabled) { color: var(--rose); }
     .modal-nav button:disabled { opacity: 0.30; cursor: default; }
+
+    /* モーダル内フォント統一（「イラスト作品をご覧ください。」と同じ） */
+    .modal-body,
+    .modal-body * {
+      font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif !important;
+    }
   </style>
 </head>
 <body>
@@ -420,7 +425,7 @@
       <button class="filter-btn active" data-filter="all" data-pop-item>すべて</button>
       <button class="filter-btn" data-filter="original" data-pop-item>オリジナル</button>
       <button class="filter-btn" data-filter="fanart" data-pop-item>ファンアート</button>
-      <button class="filter-btn" data-filter="commission" data-pop-item>依頼品</button>
+      <button class="filter-btn" data-filter="commission" data-pop-item>いらいひん</button>
     </div>
 
     <!-- WORKS GRID -->
@@ -503,7 +508,7 @@
 
     function categoryLabel(cat) {
       if (cat === 'fanart')     return 'ファンアート';
-      if (cat === 'commission') return '依頼品';
+      if (cat === 'commission') return 'いらいひん';
       return 'オリジナル';
     }
 
@@ -748,6 +753,24 @@
         allItems = (window.__ILLUSTRATIONS__ || {}).items || [];
       }
       renderItems('all');
+
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#work-')) {
+        const idx = parseInt(hash.slice(6), 10);
+        if (!isNaN(idx) && idx >= 0 && idx < filteredItems.length) {
+          setTimeout(() => {
+            const targetCard = document.getElementById('illustGrid')
+              .querySelectorAll('.masonry-item')[idx];
+            if (targetCard) {
+              targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(() => openModal(idx, targetCard), 600);
+            } else {
+              openModal(idx);
+            }
+          }, 500);
+        }
+        history.replaceState(null, '', window.location.pathname);
+      }
     }
 
     loadIllustrations();

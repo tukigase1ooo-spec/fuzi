@@ -12,7 +12,7 @@
   <meta property="og:locale" content="ja_JP" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* Desktop: サイドバーレイアウト */
@@ -350,6 +350,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      align-items: start;
     }
 
     .req-detail-item {
@@ -373,7 +374,7 @@
       padding: 16px 20px;
       cursor: pointer;
       list-style: none;
-      font-family: var(--font-body);
+      font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
       font-size: 0.88rem;
       color: var(--text);
       letter-spacing: 0.04em;
@@ -429,6 +430,7 @@
 
     .req-detail-body {
       padding: 16px 20px 20px;
+      font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
       font-size: 0.82rem;
       color: var(--text-mid);
       line-height: 1.8;
@@ -482,11 +484,13 @@
 
     .letter-header {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       margin-bottom: 36px;
       padding-bottom: 28px;
       border-bottom: 1px solid var(--pale);
+      text-align: center;
     }
 
     .letter-icon {
@@ -709,6 +713,22 @@
     @media (max-width: 400px) {
       .req-cards { grid-template-columns: 1fr 1fr; }
       .checklist-items { flex-direction: column; }
+    }
+
+    /* ===== メッセージを送るセクション：フォント統一 ===== */
+    .letter-card,
+    .letter-card input,
+    .letter-card textarea,
+    .letter-card select,
+    .letter-card button,
+    .letter-card label,
+    .letter-card .file-upload-label {
+      font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif !important;
+    }
+
+    .letter-header h2 {
+      font-family: 'RabbitandFullMoon', var(--font-display) !important;
+      text-align: center;
     }
   </style>
 </head>
@@ -1127,7 +1147,7 @@
               </svg>
             </div>
             <div>
-              <h2>メッセージを送る</h2>
+              <h2>メッセージをおくる</h2>
               <p>すべての項目をご確認いただいてから送信してください</p>
             </div>
           </div>
@@ -1404,6 +1424,21 @@
       btn.textContent = '✦ 送信する';
       btn.disabled = false;
     });
+  </script>
+
+  <!-- アコーディオン排他制御：1つ開いたら他を閉じる -->
+  <script>
+    (function () {
+      var details = Array.from(document.querySelectorAll('details.req-detail-open'));
+      details.forEach(function (det) {
+        det.addEventListener('toggle', function () {
+          if (!this.open) return;
+          details.forEach(function (other) {
+            if (other !== det) other.open = false;
+          });
+        });
+      });
+    }());
   </script>
 
   <!-- カード1枚ずつポップイン → 完了後にアコーディオンを一斉表示 -->

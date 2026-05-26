@@ -1,5 +1,21 @@
 /* ===== LOCAL FONTS (購入済みフォント) ===== */
 @font-face {
+  font-family: 'RabbitandFullMoon';
+  src: url('fonts/RabbitandFullMoon-Regular.otf') format('opentype');
+  font-display: swap;
+  /* 漢字を除く: Latin・ひらがな・カタカナに適用 */
+  unicode-range:
+    U+0020-007E,   /* Basic Latin */
+    U+00A0-00FF,   /* Latin-1 Supplement */
+    U+0100-024F,   /* Latin Extended */
+    U+2000-206F,   /* General Punctuation */
+    U+3000-303F,   /* CJK記号・句読点(。、「」など) */
+    U+3040-309F,   /* ひらがな */
+    U+30A0-30FF,   /* カタカナ */
+    U+FF00-FFEF,   /* 全角・半角形 */
+    U+1B000-1B0FF; /* かな補助 */
+}
+@font-face {
   font-family: 'CookieAndCream';
   src: url('fonts/CookieAndCream.otf') format('opentype');
   font-display: swap;
@@ -29,6 +45,11 @@
   padding: 0;
 }
 
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 :root {
   --white:         #FDFCFB;
   --cream:         #FFF8F2;
@@ -45,10 +66,8 @@
   --text-light:    #C4B0CC;
   --accent:        #C8526E;
 
-  /* 英語→CookieAndCream/Segoe UI、日本語→YurumeMoji/Zen Maru Gothic */
-  --font-display: 'YurumeMoji', 'CookieAndCream', 'Zen Maru Gothic', 'Segoe UI', sans-serif;
-  /* 英語→Segoe UI/Arial、日本語→PiyokoClub/Zen Maru Gothic */
-  --font-body:    'PiyokoClub', 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'RabbitandFullMoon', 'YurumeMoji', 'CookieAndCream', 'Klee One', 'Segoe UI', sans-serif;
+  --font-body:    'PiyokoClub', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
 
   --radius:      12px;
   --radius-pill: 100px;
@@ -60,6 +79,11 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+}
+
+/* 漢字を含む要素: カスタムフォントを使わず漢字対応フォントで統一 */
+.has-kanji {
+  font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif !important;
 }
 
 body {
@@ -304,7 +328,8 @@ section {
 }
 
 .section-label {
-  font-size: 0.72rem;
+  font-family: 'RabbitandFullMoon', var(--font-display);
+  font-size: 1.2rem;
   letter-spacing: 0.22em;
   color: var(--text-mid);
   margin-bottom: 16px;
@@ -600,9 +625,8 @@ section {
 /* ===== WORKS MASONRY (illustration page) ===== */
 .works-masonry {
   padding: 60px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+  columns: 3;
+  column-gap: 16px;
 }
 
 .masonry-item {
@@ -613,19 +637,19 @@ section {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   transition: box-shadow 0.4s ease;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  display: block;
 }
-
-.masonry-item:nth-child(3n+1) { aspect-ratio: 3/4; }
-.masonry-item:nth-child(3n+2) { aspect-ratio: 4/3; }
-.masonry-item:nth-child(3n)   { aspect-ratio: 1/1; }
 
 .masonry-item img {
   width: 100%;
-  height: 115%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  position: relative;
-  top: -7.5%;
+  position: absolute;
+  top: 0;
+  left: 0;
   will-change: transform;
 }
 
@@ -1463,7 +1487,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--white);
+  background: radial-gradient(ellipse at 40% 35%, #FFF0F7 0%, #FDE8F0 40%, #EEE4FF 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1525,14 +1549,81 @@ footer {
 .si-stage {
   position: relative;
   display: inline-block;
-  animation: siSlideIn 0.8s ease-out 0.7s both;
+  animation: siSlideIn 0.8s ease-out 0.7s both,
+             siStageFloat 3.2s ease-in-out 1.5s infinite;
+}
+
+@keyframes siStageFloat {
+  0%        { transform: translateY(0)    rotate(0deg)    scaleY(1);    }
+  25%       { transform: translateY(-12px) rotate(1deg)   scaleY(1.02); }
+  50%       { transform: translateY(-8px)  rotate(-0.5deg) scaleY(1);    }
+  75%       { transform: translateY(-14px) rotate(0.8deg)  scaleY(1.02); }
+  100%      { transform: translateY(0)    rotate(0deg)    scaleY(1);    }
+}
+
+.si-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: siFlame 0.45s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes siFlame {
+  from { transform: scaleX(1)    scaleY(1);    opacity: 1;    }
+  to   { transform: scaleX(0.78) scaleY(1.22); opacity: 0.72; }
+}
+
+.si-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: siDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes siDotPulse {
+  0%,100% { transform: scale(1);   opacity: 0.85; }
+  50%     { transform: scale(1.5); opacity: 1;    }
+}
+
+/* 影：ケーキが浮くと小さくなる */
+.si-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: siShadow 3.2s ease-in-out 1.5s infinite;
+}
+@keyframes siShadow {
+  0%,100% { transform: scaleX(1);    opacity: 0.2;  }
+  25%     { transform: scaleX(0.82); opacity: 0.10; }
+  50%     { transform: scaleX(0.88); opacity: 0.12; }
+  75%     { transform: scaleX(0.80); opacity: 0.09; }
+}
+
+/* クリームたれ：ゆっくり伸び縮み */
+.si-drip {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: siDrip 2.4s ease-in-out infinite;
+}
+@keyframes siDrip {
+  0%,100% { transform: scaleY(1);    opacity: 0.7; }
+  45%     { transform: scaleY(1.18); opacity: 0.9; }
+}
+
+/* 星：きらきら回転＋拡大 */
+.si-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: siStar 3s ease-in-out infinite;
+}
+@keyframes siStar {
+  0%,100% { transform: scale(1)    rotate(0deg);   opacity: 0.7; }
+  40%     { transform: scale(1.5)  rotate(30deg);  opacity: 1;   }
+  60%     { transform: scale(1.3)  rotate(20deg);  opacity: 0.9; }
 }
 
 .si-svg {
   display: block;
-  width: min(280px, 80vw);
+  width: min(320px, 85vw);
   height: auto;
-  filter: drop-shadow(0 8px 24px rgba(200, 82, 110, 0.18));
+  filter: drop-shadow(0 12px 32px rgba(200, 82, 110, 0.25));
 }
 
 .si-sparkles {
@@ -1574,6 +1665,46 @@ footer {
   margin-top: 28px;
   animation: siSlideIn 0.8s ease-out 1.2s both;
   opacity: 0.6;
+}
+
+.si-loader {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: siSlideIn 0.8s ease-out 1.3s both;
+}
+
+.si-loader-track {
+  width: 220px;
+  height: 8px;
+  background: rgba(244, 154, 179, 0.25);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.si-loader-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  border-radius: 100px;
+  box-shadow: 0 0 8px rgba(244, 154, 179, 0.6);
+  animation: siLoaderFill 2.4s cubic-bezier(0.25, 0.1, 0.25, 1) 1.2s forwards;
+}
+
+.si-loader-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.30em;
+  color: var(--rose);
+  opacity: 0.75;
+}
+
+@keyframes siLoaderFill {
+  0%   { width: 0%;   }
+  55%  { width: 70%;  }
+  82%  { width: 90%;  }
+  100% { width: 100%; }
 }
 
 /* ===== HERO TITLE SPLIT ===== */
@@ -2025,10 +2156,10 @@ footer {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 0.82rem;
+  font-size: 1.05rem;
   letter-spacing: 0.1em;
   color: var(--text-mid);
-  font-family: var(--font-body);
+  font-family: 'RabbitandFullMoon', var(--font-display);
   transition: background var(--transition), color var(--transition), transform 0.2s ease;
 }
 .sb-nav a::before {
@@ -2057,7 +2188,8 @@ footer {
   color: var(--rose);
   font-size: 0.76rem;
   letter-spacing: 0.1em;
-  font-family: var(--font-body);
+  font-family: 'RabbitandFullMoon', var(--font-body);
+  font-size: 0.88rem;
   font-weight: 500;
   transition: background var(--transition), color var(--transition), transform var(--transition);
   margin-bottom: 6px;
@@ -2147,7 +2279,7 @@ main.site-main { flex: 1; min-width: 0; }
 .sr-deco:last-child  { animation: hero-float 5s ease-in-out 1.5s infinite; }
 
 .sr-vword {
-  font-family: 'Fredoka One', var(--font-display);
+  font-family: 'RabbitandFullMoon', 'Fredoka One', var(--font-display);
   font-size: 2.2rem;
   font-weight: 400;
   color: var(--text);
@@ -2158,7 +2290,7 @@ main.site-main { flex: 1; min-width: 0; }
 }
 
 .sr-amp {
-  font-family: 'Fredoka One', var(--font-display);
+  font-family: 'RabbitandFullMoon', 'Fredoka One', var(--font-display);
   font-size: 1.6rem;
   color: var(--rose);
   margin: 0;

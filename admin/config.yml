@@ -59,6 +59,7 @@ collections:
                 name: showOnHome
                 widget: boolean
                 default: false
+                required: false
                 hint: "ONにするとHome画面の「最近の作品」に表示されます（最大3件）"
               - label: "アスペクト比"
                 name: aspectRatio

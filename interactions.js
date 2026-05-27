@@ -556,6 +556,16 @@
   applyKanjiFonts();
   window.applyKanjiFonts = applyKanjiFonts;
 
+  // bfcache から復元された際に lazy 画像を強制リロード
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      var s = img.src;
+      img.src = '';
+      img.src = s;
+    });
+  });
+
   // 動的に追加されたコンテンツにも自動適用（デバウンスでパフォーマンス保護）
   var _kanjiTimer;
   var _pendingNodes = [];

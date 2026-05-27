@@ -55,12 +55,12 @@ collections:
                 hint: "X（Twitter）の投稿URLをそのまま貼り付けてください（例: https://x.com/...）"
                 pattern: ['^https://(x\.com|twitter\.com)/', 'https://x.com/... または https://twitter.com/... の形式で入力してください']
               - { label: "画像", name: image, widget: image, required: false, hint: "作品画像をアップロードしてください" }
-              - label: "ホームに表示"
+              - label: "ホーム背景に表示"
                 name: showOnHome
                 widget: boolean
                 default: false
                 required: false
-                hint: "ONにするとHome画面の「最近の作品」に表示されます（最大3件）"
+                hint: "ONにするとHome画面のヒーロー背景にうっすらと浮遊表示されます"
               - label: "サンプル"
                 name: isSample
                 widget: boolean

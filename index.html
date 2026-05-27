@@ -234,6 +234,9 @@
     .polaroid:nth-child(1) { transform: rotate(-1.8deg); }
     .polaroid:nth-child(2) { transform: rotate(0.6deg) translateY(-10px); }
     .polaroid:nth-child(3) { transform: rotate(1.6deg); }
+    .polaroid:nth-child(4) { transform: rotate(1.2deg) translateY(6px); }
+    .polaroid:nth-child(5) { transform: rotate(-0.9deg) translateY(-6px); }
+    .polaroid:nth-child(6) { transform: rotate(0.5deg); }
     .polaroid:hover {
       transform: rotate(0deg) translateY(-14px) scale(1.03) !important;
       box-shadow: 0 20px 56px rgba(200,82,110,0.22), 0 4px 8px rgba(61,50,72,0.08);
@@ -304,13 +307,13 @@
       .home-hero    { padding: 60px 24px 56px; min-height: calc(100vh - 78px); }
       .home-works   { padding: 56px 20px 64px; }
       .polaroid-grid { grid-template-columns: repeat(2,1fr); gap:16px; }
-      .polaroid:nth-child(3) { display: none; }
+      .polaroid:nth-child(n+5) { display: none; }
       .home-about   { padding: 48px 24px; }
       .right-footer { padding: 20px 24px; flex-direction: column; text-align:center; }
     }
     @media (max-width: 500px) {
       .polaroid-grid { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
-      .polaroid:nth-child(2), .polaroid:nth-child(3) { display: none; }
+      .polaroid:nth-child(n+3) { display: none; }
     }
 
     /* ===== RESPONSIVE SIDEBAR NARROW ===== */
@@ -693,10 +696,20 @@
   <script src="reveal.js" defer></script>
   <script src="interactions.js" defer></script>
   <script>
-    // Polaroid featured works
+    // Polaroid featured works（年月日降順で最新6件を自動表示）
     (function loadFeatured() {
       var allItems = ((window.__ILLUSTRATIONS__ || {}).items || []);
-      var featured = allItems.filter(function (w) { return w.showOnHome; }).slice(0, 3);
+
+      function parseDateValue(str) {
+        if (!str) return 0;
+        var parts = String(str).split('/').map(function (p) { return parseInt(p, 10) || 0; });
+        return (parts[0] || 0) * 10000 + (parts[1] || 0) * 100 + (parts[2] || 0);
+      }
+
+      var featured = allItems.slice()
+        .sort(function (a, b) { return parseDateValue(b.year) - parseDateValue(a.year); })
+        .slice(0, 6);
+
       var grid  = document.getElementById('featuredGrid');
       if (!grid) return;
       if (!featured.length) {
@@ -736,9 +749,9 @@
       if (window.initPopStagger) window.initPopStagger();
     }());
 
-    // Floating illustration background
+    // Floating illustration background（「ホームに表示」ONの作品のみ）
     (function () {
-      var items = ((window.__ILLUSTRATIONS__ || {}).items || []).filter(function (i) { return i.image; });
+      var items = ((window.__ILLUSTRATIONS__ || {}).items || []).filter(function (i) { return i.showOnHome && i.image; });
       if (!items.length) return;
       var container = document.getElementById('heroIllustFloat');
       if (!container) return;

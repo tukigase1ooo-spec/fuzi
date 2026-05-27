@@ -1,14 +1,15 @@
 {
   "items": [
     {
-      "category": "original",
-      "aspectRatio": "16/9",
-      "year": "2026/5/11",
-      "title": "🧁｢ん～｣",
-      "image": "/images/uploads/20260318_⑥ホイップ×魔女_仕上げ_画面サイズ.png",
       "desc": "🧁｢どれにしようかなぁ～」",
+      "aspectRatio": "16/9",
+      "isSample": true,
       "xUrl": "https://x.com/Niboshi4d/status/2048696887495324147?s=20",
-      "showOnHome": true
+      "title": "🧁｢ん～｣",
+      "showOnHome": true,
+      "image": "/images/uploads/20260318_⑥ホイップ×魔女_仕上げ_画面サイズ.png",
+      "year": "2026/5/11",
+      "category": "original"
     },
     {
       "category": "original",
@@ -253,7 +254,8 @@
       "image": "/images/uploads/20240403_②獅子堂恋愛相談_画面サイズ.png",
       "title": "獅子堂あかり",
       "xUrl": "https://x.com/Niboshi4d/status/1810974831640457487?s=20",
-      "year": "2024/7/10"
+      "year": "2024/7/10",
+      "isSample": false
     },
     {
       "category": "fanart",

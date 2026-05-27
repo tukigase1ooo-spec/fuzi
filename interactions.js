@@ -556,14 +556,10 @@
   applyKanjiFonts();
   window.applyKanjiFonts = applyKanjiFonts;
 
-  // bfcache から復元された際に lazy 画像を強制リロード
+  // bfcache から復元された際はリロードして正常な状態に戻す
+  // （lazy 画像が placeholder に差し替えられ画面が崩れるのを防ぐ）
   window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
-      var s = img.src;
-      img.src = '';
-      img.src = s;
-    });
+    if (e.persisted) window.location.reload();
   });
 
   // 動的に追加されたコンテンツにも自動適用（デバウンスでパフォーマンス保護）

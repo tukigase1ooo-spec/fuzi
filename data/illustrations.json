@@ -238,7 +238,8 @@
       "image": "/images/uploads/20240504_⑤ソフィア飯_線画_縮小サイズ.png",
       "title": "ソフィア・ヴァレンタイン",
       "year": "2025/5/25",
-      "xUrl": "https://x.com/Niboshi4d/status/1926452304091160944?s=20"
+      "xUrl": "https://x.com/Niboshi4d/status/1926452304091160944?s=20",
+      "showOnHome": true
     },
     {
       "category": "fanart",
@@ -246,7 +247,8 @@
       "image": "/images/uploads/20241230_④獅子堂図書館_最後の画面調整_完成-？-.png",
       "title": "獅子堂あかり",
       "year": "2025/3/21",
-      "xUrl": "https://x.com/Niboshi4d/status/1903007636808728994?s=20"
+      "xUrl": "https://x.com/Niboshi4d/status/1903007636808728994?s=20",
+      "showOnHome": true
     },
     {
       "category": "fanart",
@@ -255,7 +257,7 @@
       "title": "獅子堂あかり",
       "xUrl": "https://x.com/Niboshi4d/status/1810974831640457487?s=20",
       "year": "2024/7/10",
-      "isSample": false
+      "isSample": true
     },
     {
       "category": "fanart",
@@ -263,7 +265,8 @@
       "image": "/images/uploads/20240121_⑬獅子堂少女漫画_線画_画面サイズ2.png",
       "xUrl": "https://x.com/Niboshi4d/status/1784874784938991810?s=20",
       "year": "2024/4/29",
-      "title": "獅子堂あかり"
+      "title": "獅子堂あかり",
+      "showOnHome": true
     },
     {
       "category": "fanart",
@@ -271,7 +274,8 @@
       "image": "/images/uploads/20240121_③獅子堂忘れじの言の葉_線画.png",
       "title": "獅子堂あかり",
       "year": "2024/5/13",
-      "xUrl": "https://x.com/Niboshi4d/status/1789955572051136774?s=20"
+      "xUrl": "https://x.com/Niboshi4d/status/1789955572051136774?s=20",
+      "showOnHome": true
     },
     {
       "category": "fanart",

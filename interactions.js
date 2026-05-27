@@ -556,12 +556,19 @@
   applyKanjiFonts();
   window.applyKanjiFonts = applyKanjiFonts;
 
-  // 動的に追加されたコンテンツにも自動適用
+  // 動的に追加されたコンテンツにも自動適用（デバウンスでパフォーマンス保護）
+  var _kanjiTimer;
+  var _pendingNodes = [];
   new MutationObserver(function (mutations) {
     mutations.forEach(function (m) {
       m.addedNodes.forEach(function (node) {
-        if (node.nodeType === 1) applyKanjiFonts(node);
+        if (node.nodeType === 1) _pendingNodes.push(node);
       });
     });
+    clearTimeout(_kanjiTimer);
+    _kanjiTimer = setTimeout(function () {
+      _pendingNodes.forEach(function (node) { applyKanjiFonts(node); });
+      _pendingNodes = [];
+    }, 50);
   }).observe(document.body, { childList: true, subtree: true });
 }());

@@ -61,6 +61,12 @@ collections:
                 default: false
                 required: false
                 hint: "ONにするとHome画面の「最近の作品」に表示されます（最大3件）"
+              - label: "サンプル"
+                name: isSample
+                widget: boolean
+                default: false
+                required: false
+                hint: "ONにするとイラストの中央に「サンプル」と表示されます"
               - label: "アスペクト比"
                 name: aspectRatio
                 widget: select

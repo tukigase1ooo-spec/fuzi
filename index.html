@@ -30,208 +30,6 @@
       main.site-main   { padding-top: 0 !important; }
     }
 
-    /* ===== SITE WRAP ===== */
-    #site-wrap {
-      display: flex;
-      align-items: flex-start;
-      min-height: 100vh;
-    }
-
-    /* ===== LEFT SIDEBAR ===== */
-    .sidebar {
-      width: 300px;
-      flex-shrink: 0;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      background-color: var(--lavender-pale);
-      background-image: radial-gradient(circle, rgba(244,154,179,0.14) 1.5px, transparent 1.5px);
-      background-size: 22px 22px;
-      border-right: 2px dotted var(--light-pink);
-      display: flex;
-      flex-direction: column;
-      padding: 32px 24px 24px;
-      z-index: 50;
-      box-sizing: border-box;
-    }
-
-    /* Sidebar scrollbar */
-    .sidebar::-webkit-scrollbar         { width: 3px; }
-    .sidebar::-webkit-scrollbar-thumb   { background: var(--light-pink); border-radius: 2px; }
-
-    /* --- Bow at top --- */
-    .sb-bow {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    /* --- Logo --- */
-    .sb-logo {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.04em;
-      line-height: 1.45;
-      text-align: center;
-      display: block;
-      margin-bottom: 4px;
-      transition: color var(--transition);
-    }
-    .sb-logo:hover { color: var(--rose); }
-
-    .sb-tagline {
-      font-size: 0.64rem;
-      letter-spacing: 0.18em;
-      color: var(--text-light);
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    /* --- Avatar --- */
-    .sb-avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 2.5px solid var(--light-pink);
-      box-shadow: 0 4px 18px rgba(244,154,179,0.28);
-      overflow: hidden;
-      margin: 0 auto 20px;
-      background: var(--pale);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* --- Lace divider inside sidebar --- */
-    .sb-lace {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--light-pink);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
-      margin-bottom: 22px;
-    }
-    .sb-lace::before,
-    .sb-lace::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--light-pink), transparent);
-    }
-
-    /* --- Nav --- */
-    .sb-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 22px;
-    }
-    .sb-nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      letter-spacing: 0.1em;
-      color: var(--text-mid);
-      font-family: 'RabbitandFullMoon', var(--font-display);
-      transition: background var(--transition), color var(--transition), transform 0.2s ease;
-    }
-    .sb-nav a::before {
-      content: '✦';
-      font-size: 0.48rem;
-      color: var(--light-pink);
-      flex-shrink: 0;
-      transition: color var(--transition);
-    }
-    .sb-nav a:hover,
-    .sb-nav a.active {
-      background: rgba(200,82,110,0.08);
-      color: var(--rose);
-      transform: translateX(4px);
-    }
-    .sb-nav a.active::before,
-    .sb-nav a:hover::before { color: var(--rose); }
-
-    /* --- Skeb CTA --- */
-    .sb-skeb {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 16px;
-      background: var(--pale);
-      border: 1.5px solid var(--pink);
-      border-radius: var(--radius-pill);
-      color: var(--rose);
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      font-family: var(--font-body);
-      font-weight: 500;
-      transition: background var(--transition), color var(--transition), transform var(--transition);
-      margin-bottom: 6px;
-    }
-    .sb-skeb:hover {
-      background: var(--rose);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    /* --- Spacer --- */
-    .sb-spacer { flex: 1; min-height: 16px; }
-
-    /* --- Social links --- */
-    .sb-social {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 18px;
-    }
-    .sb-social-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
-      color: var(--text-light);
-      letter-spacing: 0.06em;
-      padding: 5px 8px;
-      border-radius: 8px;
-      transition: color var(--transition), background var(--transition);
-      font-family: var(--font-body);
-    }
-    .sb-social-link:hover {
-      color: var(--rose);
-      background: rgba(200,82,110,0.06);
-    }
-    .sb-social-icon {
-      width: 13px; height: 13px;
-      opacity: 0.5;
-      flex-shrink: 0;
-    }
-
-    /* --- Copyright --- */
-    .sb-copy {
-      font-size: 0.6rem;
-      color: var(--text-light);
-      text-align: center;
-      letter-spacing: 0.06em;
-      line-height: 1.7;
-      opacity: 0.65;
-    }
-
-    /* ===== RIGHT SCROLLABLE MAIN ===== */
-    main.site-main {
-      flex: 1;
-      min-width: 0;
-    }
-
     /* ===== HERO (right side) ===== */
     .home-hero {
       min-height: 100vh;
@@ -396,8 +194,6 @@
       .hero-illust-float { display: none; }
     }
 
-    /* ===== MARQUEE (full width of right side) ===== */
-
     /* ===== WORKS – POLAROID ===== */
     .home-works {
       padding: 72px 48px 80px;
@@ -447,6 +243,7 @@
       background: var(--pale);
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
+      position: relative;
     }
     .polaroid-img img { width:100%; height:100%; object-fit:cover; }
     .polaroid-placeholder {
@@ -498,34 +295,6 @@
       line-height: 1.9;
       max-width: 460px;
     }
-
-    /* ===== MINIMAL RIGHT FOOTER ===== */
-    .right-footer {
-      background: var(--cream);
-      padding: 28px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-top: 1px dotted var(--light-pink);
-    }
-    .right-footer p {
-      font-size: 0.7rem;
-      color: var(--text-light);
-      letter-spacing: 0.08em;
-    }
-    .right-footer-links {
-      display: flex;
-      gap: 16px;
-    }
-    .right-footer-links a {
-      font-size: 0.7rem;
-      color: var(--text-light);
-      letter-spacing: 0.06em;
-      transition: color var(--transition);
-    }
-    .right-footer-links a:hover { color: var(--rose); }
 
     /* ===== MOBILE OVERRIDE ===== */
     @media (max-width: 768px) {
@@ -928,7 +697,6 @@
     (function loadFeatured() {
       var allItems = ((window.__ILLUSTRATIONS__ || {}).items || []);
       var featured = allItems.filter(function (w) { return w.showOnHome; }).slice(0, 3);
-      if (!featured.length) featured = allItems.slice(0, 3); // 未選択時は先頭3件
       var grid  = document.getElementById('featuredGrid');
       if (!grid) return;
       if (!featured.length) {
@@ -951,6 +719,12 @@
           var ph = document.createElement('div');
           ph.className = 'polaroid-placeholder'; ph.textContent = work.title || '✦';
           imgWrap.appendChild(ph);
+        }
+        if (work.isSample) {
+          var sampleEl = document.createElement('div');
+          sampleEl.className = 'sample-label';
+          sampleEl.textContent = 'サンプル';
+          imgWrap.appendChild(sampleEl);
         }
         var cap = document.createElement('p');
         cap.className = 'polaroid-caption'; cap.textContent = work.title || '';

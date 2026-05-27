@@ -528,6 +528,15 @@
         illustImage.appendChild(ph);
       }
 
+      const existingSample = illustImage.querySelector('.sample-label');
+      if (existingSample) existingSample.remove();
+      if (w.isSample) {
+        const sampleEl = document.createElement('div');
+        sampleEl.className = 'sample-label';
+        sampleEl.textContent = 'サンプル';
+        illustImage.appendChild(sampleEl);
+      }
+
       illustCatLabel.textContent = 'Illustration · ' + categoryLabel(w.category);
       illustTitle.textContent = w.title || '';
 
@@ -719,6 +728,13 @@
         overlay.appendChild(h3);
         overlay.appendChild(span);
         div.appendChild(overlay);
+
+        if (work.isSample) {
+          const sampleEl = document.createElement('div');
+          sampleEl.className = 'sample-label';
+          sampleEl.textContent = 'サンプル';
+          div.appendChild(sampleEl);
+        }
 
         div.tabIndex = 0;
         div.addEventListener('click', () => openModal(i, div));

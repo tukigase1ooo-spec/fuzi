@@ -28,13 +28,33 @@
       main.site-main   { padding-top: 78px !important; }
     }
 
+    /* ページヒーロー中央寄せ */
+    .page-hero {
+      text-align: center;
+    }
+    .page-hero p {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: none;
+    }
+
+    /* フィルターバー中央寄せ */
+    .filter-bar {
+      justify-content: center;
+      background: var(--lavender-pale);
+    }
+
+    /* タイトルフォントを漢字対応フォントで統一 */
+    .masonry-overlay h3 {
+      font-family: 'Klee One', 'M PLUS Rounded 1c', 'Segoe UI', Arial, sans-serif;
+    }
+
     .works-masonry {
       columns: 3;
       column-gap: 16px;
       padding: 40px 60px 80px;
       background: var(--lavender-pale);
     }
-    .filter-bar { background: var(--lavender-pale); }
     @media (max-width: 900px) {
       .works-masonry { columns: 2; padding: 24px; }
     }
@@ -390,7 +410,7 @@
           <circle cx="40" cy="21" r="2" fill="white" opacity="0.6"/>
         </svg>
       </div>
-      <p class="section-label">Illustration</p>
+      <p class="section-label" style="justify-content:center;">Illustration</p>
       <h1>Illustration</h1>
       <p>オリジナル・ファンアート・依頼品など、イラスト作品をご覧ください。</p>
       <!-- ページ右端のレース飾り -->
